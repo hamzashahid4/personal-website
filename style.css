@@ -289,6 +289,7 @@ h1 em {
   font-size: clamp(18px, 1.38vw, 22px);
   letter-spacing: -0.03em;
   max-width: 62ch;
+  text-wrap: balance;
   color: var(--secondary);
   line-height: 1.48;
 }
@@ -327,7 +328,7 @@ h1 em {
   isolation: isolate;
   overflow: hidden;
   border-radius: var(--round);
-  background: #0b2821;
+  background: #151935;
   touch-action: pan-y pinch-zoom;
 }
 .project {
@@ -534,10 +535,48 @@ h1 em {
     linear-gradient(120deg, transparent 60%, #6650aa);
   mask-image: linear-gradient(to right, transparent 24%, #000 70%);
 }
+.bayan h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.15em;
+}
+.bayan h2 img {
+  width: 0.99em;
+  margin-left: -0.15em;
+}
 .voice {
-  width: 94%;
+  width: min(94%, var(--height) * 1.49);
+  margin-bottom: 15px;
   aspect-ratio: 1600/812;
   background: white;
+  overflow: visible;
+}
+.voice video {
+  border-radius: inherit;
+}
+.command {
+  position: absolute;
+  left: 50%;
+  top: calc(100% - 9px);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.65em;
+  border-radius: 32px;
+  padding: 0.68em 1.22em;
+  background: #111733;
+  color: white;
+  border: 1px solid #9ee9ff7a;
+  box-shadow: 0 6px 18px #080d2740;
+  white-space: nowrap;
+  font-size: clamp(13px, 1.14vw, 18px);
+  font-weight: 500;
+}
+.command svg {
+  color: #86ebfc;
+  width: 1.8em;
+  height: 1.4em;
+  stroke-width: 2.5;
 }
 .catcam {
   --tint: #ffcea6;
@@ -633,6 +672,7 @@ h1 em {
 .choices button:hover {
   color: var(--ink);
 }
+.choices img,
 .choices svg {
   width: 25px;
   height: 25px;
@@ -1099,6 +1139,7 @@ figcaption p {
     font-size: 14px;
     gap: 6px;
   }
+  .choices img,
   .choices svg {
     width: 22px;
     height: 22px;
@@ -1296,7 +1337,13 @@ figcaption p {
       0 0 0 4px #ffffff21,
       0 14px 28px #020c0859;
   }
+  .command {
+    top: calc(100% - 6px);
+    font-size: clamp(10px, 2.8vw, 13px);
+    padding: 0.55em 1.1em;
+  }
   .voice {
+    margin-bottom: 18px;
     height: auto;
     width: 100%;
     max-height: none;
@@ -1325,6 +1372,7 @@ figcaption p {
   .choices {
     gap: 20px;
   }
+  .choices img,
   .choices svg {
     display: none;
   }
