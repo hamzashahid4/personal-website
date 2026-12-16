@@ -971,6 +971,17 @@ dialog::backdrop {
   background: #101210;
   border-radius: 12px;
 }
+/* Leave room below the 16:9 replay for playback controls, clear of the scores. */
+.viewer-body .replay {
+  container-type: inline-size;
+  max-width: min(87dvh, 942px);
+  margin-inline: auto;
+}
+.viewer-body .replay video:not(:fullscreen) {
+  height: calc(56.25cqw + 68px);
+  max-height: none;
+  object-position: center top;
+}
 dialog[data-project='catcam'] {
   width: min(98% - 20px, 780px);
 }
