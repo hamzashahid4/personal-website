@@ -1,1494 +1,319 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-GB">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hamza Malik — AI Product Manager | Engineer | Builder</title>
-  <meta name="description" content="Hamza Shahid Malik — AI Product Manager, Electrical Engineer, and PMP. Led development of the #1-ranked Arabic LLM. Based in the UK.">
-  <meta property="og:title" content="Hamza Malik — AI Product Manager">
-  <meta property="og:description" content="Builder of the #1 Arabic AI model. Engineer turned AI Product Manager. Kaizen enthusiast.">
-  <meta property="og:type" content="website">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hamza Malik — AI Product Manager &amp; Builder, UK</title>
+  <meta name="description" content="Hamza Shahid Malik, UK-based AI product manager and electrical engineer. Explore Motion Dynamics for Whittington Cricket Club, Bayan’s advanced voice mode and CatCam on Raspberry Pi.">
+  <link rel="canonical" href="https://hamzashahid4.github.io/personal-website/">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Hamza Malik — AI Product Manager &amp; Builder">
+  <meta property="og:description" content="Watch my products in action, from cricket coaching at Whittington to an Arabic and English voice workspace for teams.">
+  <meta property="og:url" content="https://hamzashahid4.github.io/personal-website/">
+  <meta property="og:image" content="https://hamzashahid4.github.io/personal-website/media/portfolio.jpg">
+  <meta property="og:image:alt" content="Hamza Malik’s product portfolio featuring Motion Dynamics">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Karla:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #F8F8F6;
-      --surface: #FFFFFF;
-      --text: #111827;
-      --text-secondary: #5F6B7A;
-      --text-tertiary: #9CA3AF;
-      --accent: #0D9488;
-      --accent-light: #CCFBF1;
-      --accent-medium: #5EEAD4;
-      --accent-dark: #065F56;
-      --highlight: #D97706;
-      --highlight-light: #FEF3C7;
-      --dark: #0F172A;
-      --dark-surface: #1E293B;
-      --border: #E5E7EB;
-      --border-light: #F3F4F6;
-      --font-display: 'Plus Jakarta Sans', sans-serif;
-      --font-body: 'Karla', sans-serif;
-      --max-w: 1140px;
-      --section-pad: clamp(80px, 10vw, 140px);
-    }
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
-    body { font-family: var(--font-body); color: var(--text); background: var(--bg); line-height: 1.7; font-size: 16px; -webkit-font-smoothing: antialiased; }
-    img { max-width: 100%; display: block; }
-    a { color: var(--accent); text-decoration: none; transition: color 0.2s; }
-    a:hover { color: var(--accent-dark); }
-    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 clamp(20px, 4vw, 40px); }
-
-    /* NAV */
-    .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(248,248,246,0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid transparent; transition: border-color 0.3s, background 0.3s; }
-    .nav.scrolled { border-bottom-color: var(--border); background: rgba(248,248,246,0.95); }
-    .nav-inner { max-width: var(--max-w); margin: 0 auto; padding: 0 clamp(20px, 4vw, 40px); display: flex; align-items: center; justify-content: space-between; height: 72px; }
-    .nav-logo { font-family: var(--font-display); font-weight: 700; font-size: 20px; color: var(--text); letter-spacing: -0.5px; }
-    .nav-logo span { color: var(--accent); }
-    .nav-links { display: flex; gap: 32px; align-items: center; }
-    .nav-links a { font-size: 14px; font-weight: 500; color: var(--text-secondary); transition: color 0.2s; text-decoration: none; letter-spacing: 0.2px; }
-    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
-    .nav-cta { background: var(--accent); color: white !important; padding: 8px 20px; border-radius: 8px; font-weight: 600; font-size: 13px; transition: background 0.2s, transform 0.2s; }
-    .nav-cta:hover { background: var(--accent-dark); transform: translateY(-1px); }
-    .nav-mobile-toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
-    .nav-mobile-toggle span { display: block; width: 22px; height: 2px; background: var(--text); margin: 5px 0; transition: all 0.3s; border-radius: 2px; }
-
-    /* HERO */
-    .hero { min-height: 100vh; display: flex; align-items: center; padding-top: 72px; position: relative; overflow: hidden; }
-    .hero::before { content: ''; position: absolute; top: -200px; right: -200px; width: 600px; height: 600px; background: radial-gradient(circle, rgba(13,148,136,0.06) 0%, transparent 70%); pointer-events: none; }
-    .hero::after { content: ''; position: absolute; bottom: -100px; left: -100px; width: 400px; height: 400px; background: radial-gradient(circle, rgba(217,119,6,0.04) 0%, transparent 70%); pointer-events: none; }
-    .hero-inner { display: grid; grid-template-columns: 1fr 380px; gap: 60px; align-items: center; width: 100%; }
-    .hero-tag { display: inline-flex; align-items: center; gap: 8px; background: var(--accent-light); color: var(--accent-dark); padding: 6px 16px; border-radius: 100px; font-size: 13px; font-weight: 600; margin-bottom: 24px; letter-spacing: 0.3px; }
-    .hero-tag::before { content: ''; width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: pulse-dot 2s ease-in-out infinite; }
-    @keyframes pulse-dot { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.3); } }
-    .hero h1 { font-family: var(--font-display); font-size: clamp(42px, 5.5vw, 68px); font-weight: 800; line-height: 1.08; letter-spacing: -1.5px; color: var(--text); margin-bottom: 20px; }
-    .hero h1 .accent { color: var(--accent); }
-    .hero-subtitle { font-size: 18px; color: var(--text-secondary); line-height: 1.7; max-width: 520px; margin-bottom: 36px; }
-    .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
-    .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: white; padding: 14px 28px; border-radius: 10px; font-weight: 600; font-size: 15px; transition: all 0.2s; border: none; cursor: pointer; font-family: var(--font-body); }
-    .btn-primary:hover { background: var(--accent-dark); color: white; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(13,148,136,0.25); }
-    .btn-secondary { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--text); padding: 14px 28px; border-radius: 10px; font-weight: 600; font-size: 15px; border: 1.5px solid var(--border); transition: all 0.2s; cursor: pointer; font-family: var(--font-body); }
-    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
-    .hero-photo { position: relative; }
-    .hero-photo-frame { width: 340px; height: 420px; border-radius: 20px; overflow: hidden; background: linear-gradient(135deg, var(--accent-light), var(--border-light)); border: 2px solid var(--border); position: relative; }
-    .hero-photo-frame img { width: 100%; height: 100%; object-fit: cover; }
-    .hero-photo-placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 8px; color: var(--text-tertiary); font-size: 14px; }
-    .hero-photo-badge { position: absolute; bottom: -16px; right: -16px; background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px; padding: 12px 18px; font-size: 13px; font-weight: 600; color: var(--text); box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
-    .hero-photo-badge span { color: var(--accent); }
-    .hero-stats { display: flex; gap: 40px; margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--border); }
-    .hero-stat-number { font-family: var(--font-display); font-size: 28px; font-weight: 800; color: var(--text); letter-spacing: -1px; }
-    .hero-stat-label { font-size: 13px; color: var(--text-tertiary); margin-top: 2px; }
-
-    /* SECTION STYLING */
-    section { padding: var(--section-pad) 0; }
-    .section-label { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-display); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 2.5px; color: var(--accent); margin-bottom: 16px; }
-    .section-label::before { content: ''; width: 24px; height: 1.5px; background: var(--accent); }
-    .section-title { font-family: var(--font-display); font-size: clamp(32px, 4vw, 48px); font-weight: 800; letter-spacing: -1px; line-height: 1.12; color: var(--text); margin-bottom: 16px; }
-    .section-subtitle { font-size: 17px; color: var(--text-secondary); max-width: 600px; line-height: 1.7; }
-    .section-header { margin-bottom: 56px; }
-    .dark-section { background: var(--dark); color: #E2E8F0; }
-    .dark-section .section-label { color: var(--accent-medium); }
-    .dark-section .section-label::before { background: var(--accent-medium); }
-    .dark-section .section-title { color: #F8FAFC; }
-    .dark-section .section-subtitle { color: #94A3B8; }
-
-    /* REVEAL ANIMATIONS */
-    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-    .reveal-delay-1 { transition-delay: 0.1s; }
-    .reveal-delay-2 { transition-delay: 0.2s; }
-    .reveal-delay-3 { transition-delay: 0.3s; }
-    .reveal-delay-4 { transition-delay: 0.4s; }
-
-    /* ABOUT */
-    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
-    .about-text p { margin-bottom: 20px; font-size: 16.5px; line-height: 1.8; color: var(--text-secondary); }
-    .about-text p:first-of-type::first-line { color: var(--text); font-weight: 500; }
-    .about-highlight { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 32px; }
-    .about-highlight-item { padding: 16px 0; border-bottom: 1px solid var(--border-light); }
-    .about-highlight-item:last-child { border-bottom: none; }
-    .about-highlight-value { font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--text); }
-    .about-highlight-label { font-size: 13px; color: var(--text-tertiary); margin-top: 2px; }
-    .about-quote { margin-top: 32px; padding: 24px 28px; border-left: 3px solid var(--accent); background: var(--accent-light); border-radius: 0 12px 12px 0; }
-    .about-quote p { font-size: 15px; font-style: italic; color: var(--accent-dark); margin: 0; line-height: 1.7; }
-
-    /* CAREER TIMELINE */
-    .timeline { position: relative; }
-    .timeline::before { content: ''; position: absolute; left: 24px; top: 0; bottom: 0; width: 2px; background: var(--border); }
-    .timeline-item { position: relative; padding-left: 68px; padding-bottom: 48px; }
-    .timeline-item:last-child { padding-bottom: 0; }
-    .timeline-dot { position: absolute; left: 16px; top: 6px; width: 18px; height: 18px; border-radius: 50%; background: var(--surface); border: 3px solid var(--accent); z-index: 1; }
-    .timeline-item.current .timeline-dot { background: var(--accent); box-shadow: 0 0 0 4px var(--accent-light); }
-    .timeline-date { font-family: var(--font-display); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--accent); margin-bottom: 8px; }
-    .timeline-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 28px 32px; transition: all 0.3s; }
-    .timeline-card:hover { border-color: var(--accent); box-shadow: 0 8px 32px rgba(13,148,136,0.08); transform: translateY(-2px); }
-    .timeline-card h3 { font-family: var(--font-display); font-size: 22px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 4px; }
-    .timeline-card .role { font-size: 15px; color: var(--accent); font-weight: 600; margin-bottom: 12px; }
-    .timeline-card p { font-size: 15px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 16px; }
-    .timeline-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-    .tag { display: inline-block; padding: 4px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; background: var(--border-light); color: var(--text-secondary); }
-    .tag-accent { background: var(--accent-light); color: var(--accent-dark); }
-    .timeline-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 16px 0; }
-    .metric { text-align: center; padding: 12px; background: var(--bg); border-radius: 10px; }
-    .metric-value { font-family: var(--font-display); font-size: 22px; font-weight: 800; color: var(--accent); letter-spacing: -0.5px; }
-    .metric-label { font-size: 11px; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 2px; }
-
-    /* PROJECTS */
-    .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
-    .project-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 32px; transition: all 0.3s; position: relative; overflow: hidden; }
-    .project-card:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,0.06); }
-    .project-card.featured { grid-column: span 2; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; background: linear-gradient(135deg, var(--dark) 0%, #1a2744 100%); border-color: transparent; color: #E2E8F0; }
-    .project-card.featured h3 { color: #F8FAFC; }
-    .project-card.featured p { color: #94A3B8; }
-    .project-card.featured .tag { background: rgba(255,255,255,0.1); color: #CBD5E1; }
-    .project-card.featured .tag-accent { background: rgba(13,148,136,0.2); color: var(--accent-medium); }
-    .project-number { font-family: var(--font-display); font-size: 48px; font-weight: 800; color: var(--border-light); letter-spacing: -2px; line-height: 1; margin-bottom: 12px; }
-    .project-card.featured .project-number { color: rgba(255,255,255,0.08); font-size: 64px; }
-    .project-card h3 { font-family: var(--font-display); font-size: 20px; font-weight: 700; letter-spacing: -0.3px; margin-bottom: 8px; }
-    .project-card p { font-size: 14.5px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 16px; }
-    .project-card .timeline-tags { margin-top: auto; }
-    .project-featured-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
-    .pf-stat { padding: 16px; background: rgba(255,255,255,0.05); border-radius: 10px; border: 1px solid rgba(255,255,255,0.08); }
-    .pf-stat-value { font-family: var(--font-display); font-size: 24px; font-weight: 800; color: var(--accent-medium); }
-    .pf-stat-label { font-size: 12px; color: #64748B; margin-top: 2px; }
-
-    /* ACHIEVEMENTS */
-    .achievements-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .achievement-card { background: var(--dark-surface); border-radius: 16px; padding: 28px; position: relative; overflow: hidden; transition: transform 0.3s; }
-    .achievement-card:hover { transform: translateY(-3px); }
-    .achievement-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--accent); }
-    .achievement-icon { width: 44px; height: 44px; border-radius: 10px; background: rgba(13,148,136,0.15); display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 16px; }
-    .achievement-card h4 { font-family: var(--font-display); font-size: 16px; font-weight: 700; color: #F1F5F9; margin-bottom: 8px; letter-spacing: -0.2px; }
-    .achievement-card p { font-size: 13.5px; color: #94A3B8; line-height: 1.6; }
-    .achievement-card .achievement-source { margin-top: 12px; font-size: 11px; color: #64748B; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
-
-    /* SKILLS */
-    .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
-    .skill-group { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 28px; }
-    .skill-group h4 { font-family: var(--font-display); font-size: 16px; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
-    .skill-group-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
-    .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
-    .skill-tag { padding: 6px 14px; border-radius: 8px; font-size: 13px; font-weight: 500; background: var(--bg); color: var(--text-secondary); border: 1px solid var(--border-light); transition: all 0.2s; }
-    .skill-tag:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
-
-    /* EDUCATION */
-    .edu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
-    .edu-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 32px; transition: all 0.3s; }
-    .edu-card:hover { border-color: var(--accent); box-shadow: 0 8px 32px rgba(0,0,0,0.06); }
-    .edu-logo { width: 48px; height: 48px; border-radius: 10px; background: var(--bg); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 18px; font-weight: 800; color: var(--accent); margin-bottom: 16px; border: 1px solid var(--border); }
-    .edu-card h3 { font-family: var(--font-display); font-size: 20px; font-weight: 700; margin-bottom: 4px; }
-    .edu-card .degree { font-size: 15px; color: var(--accent); font-weight: 600; margin-bottom: 4px; }
-    .edu-card .edu-date { font-size: 13px; color: var(--text-tertiary); margin-bottom: 12px; }
-    .edu-card p { font-size: 14.5px; color: var(--text-secondary); line-height: 1.7; }
-    .edu-highlights { margin-top: 16px; display: flex; flex-direction: column; gap: 8px; }
-    .edu-highlight { font-size: 13.5px; color: var(--text-secondary); padding-left: 16px; position: relative; }
-    .edu-highlight::before { content: ''; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
-
-    /* BEYOND WORK */
-    .hobbies-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .hobby-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 28px; transition: all 0.3s; }
-    .hobby-card:hover { border-color: var(--accent); transform: translateY(-2px); }
-    .hobby-emoji { font-size: 32px; margin-bottom: 12px; }
-    .hobby-card h4 { font-family: var(--font-display); font-size: 17px; font-weight: 700; margin-bottom: 8px; }
-    .hobby-card p { font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
-    .hobby-highlight { margin-top: 12px; padding: 8px 12px; background: var(--accent-light); border-radius: 8px; font-size: 12px; font-weight: 600; color: var(--accent-dark); }
-
-    /* AMBITIONS */
-    .ambitions-content { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
-    .ambitions-list { display: flex; flex-direction: column; gap: 20px; }
-    .ambition-item { display: flex; gap: 16px; align-items: flex-start; }
-    .ambition-icon { width: 40px; height: 40px; border-radius: 10px; background: rgba(13,148,136,0.1); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 18px; }
-    .ambition-item h4 { font-family: var(--font-display); font-size: 16px; font-weight: 700; margin-bottom: 4px; color: #F1F5F9; }
-    .ambition-item p { font-size: 14px; color: #94A3B8; line-height: 1.6; }
-    .ambition-cta { margin-top: 32px; }
-
-    /* CONTACT */
-    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
-    .contact-info { display: flex; flex-direction: column; gap: 24px; }
-    .contact-method { display: flex; align-items: center; gap: 16px; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; transition: all 0.2s; text-decoration: none; color: var(--text); }
-    .contact-method:hover { border-color: var(--accent); transform: translateX(4px); color: var(--text); }
-    .contact-icon { width: 44px; height: 44px; border-radius: 10px; background: var(--accent-light); color: var(--accent-dark); display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; flex-shrink: 0; }
-    .contact-method-text h4 { font-size: 15px; font-weight: 600; }
-    .contact-method-text p { font-size: 13px; color: var(--text-tertiary); }
-    .contact-form { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 32px; }
-    .form-group { margin-bottom: 16px; }
-    .form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
-    .form-group input, .form-group textarea { width: 100%; padding: 12px 16px; border: 1px solid var(--border); border-radius: 10px; font-family: var(--font-body); font-size: 14px; color: var(--text); background: var(--bg); transition: border-color 0.2s; }
-    .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--accent); }
-    .form-group textarea { height: 120px; resize: vertical; }
-
-    /* FOOTER */
-    .footer { padding: 40px 0; border-top: 1px solid var(--border); text-align: center; }
-    .footer p { font-size: 13px; color: var(--text-tertiary); }
-    .footer-links { display: flex; justify-content: center; gap: 24px; margin-bottom: 16px; }
-    .footer-links a { font-size: 13px; color: var(--text-secondary); font-weight: 500; }
-    .footer-links a:hover { color: var(--accent); }
-
-    /* RESPONSIVE */
-    @media (max-width: 1024px) {
-      .hero-inner { grid-template-columns: 1fr; text-align: center; }
-      .hero-subtitle { margin-left: auto; margin-right: auto; }
-      .hero-ctas { justify-content: center; }
-      .hero-photo { display: none; }
-      .hero-stats { justify-content: center; }
-      .about-grid { grid-template-columns: 1fr; }
-      .projects-grid { grid-template-columns: 1fr; }
-      .project-card.featured { grid-column: span 1; grid-template-columns: 1fr; }
-      .achievements-grid { grid-template-columns: repeat(2, 1fr); }
-      .ambitions-content { grid-template-columns: 1fr; }
-      .contact-grid { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 900px) {
-      .nav-links { display: none; }
-      .nav-mobile-toggle { display: block; }
-      .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 72px; left: 0; right: 0; background: var(--surface); border-bottom: 1px solid var(--border); padding: 20px 24px; gap: 16px; box-shadow: 0 8px 32px rgba(0,0,0,0.08); }
-      .hero h1 { font-size: clamp(36px, 8vw, 48px); }
-      .timeline::before { left: 14px; }
-      .timeline-item { padding-left: 48px; }
-      .timeline-dot { left: 6px; }
-      .timeline-metrics { grid-template-columns: 1fr; }
-      .achievements-grid { grid-template-columns: 1fr; }
-      .skills-grid { grid-template-columns: 1fr; }
-      .edu-grid { grid-template-columns: 1fr; }
-      .hobbies-grid { grid-template-columns: 1fr; }
-      .hero-stats { gap: 24px; flex-wrap: wrap; justify-content: center; }
-      .edu-media-grid { grid-template-columns: 1fr; }
-      .edu-subsection { padding: 24px; }
-      .edu-hero-img { height: 220px; }
-    }
-
-    /* PROJECT LINKS — buttons under each project card */
-    .project-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 4px; }
-    .project-link-btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; text-decoration: none; transition: all 0.2s ease; font-family: var(--font-body); }
-    .project-link-btn.primary { background: var(--accent); color: white; }
-    .project-link-btn.primary:hover { background: var(--accent-dark); transform: translateY(-1px); box-shadow: 0 6px 18px rgba(13,148,136,0.25); color: white; }
-    .project-link-btn.secondary { background: transparent; color: var(--text); border: 1.5px solid var(--border); }
-    .project-link-btn.secondary:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
-    .project-card.featured .project-link-btn.secondary { color: #CBD5E1; border-color: rgba(255,255,255,0.18); }
-    .project-card.featured .project-link-btn.secondary:hover { color: var(--accent-medium); border-color: var(--accent-medium); }
-
-    /* KAUST achievement source — clickable */
-    .achievement-source-link { display: inline-block; margin-top: 12px; color: var(--accent-medium); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; text-decoration: none; transition: opacity 0.2s; }
-    .achievement-source-link:hover { opacity: 0.8; color: var(--accent-medium); }
-
-    /* PMP cert actions */
-    .cert-actions { display: flex; gap: 14px; margin-top: 10px; flex-wrap: wrap; }
-    .cert-link { font-size: 12.5px; color: var(--accent); text-decoration: none; font-weight: 600; padding: 4px 0; border-bottom: 1px solid transparent; transition: border-color 0.2s; }
-    .cert-link:hover { border-bottom-color: var(--accent); }
-
-    /* Contact card meta line */
-    .contact-meta { font-size: 12px; color: var(--text-tertiary); margin-top: 2px; display: block; }
-
-    /* EDUCATION — Manchester rich subsections */
-    .edu-uni-block { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 0; overflow: hidden; margin-bottom: 32px; }
-    .edu-uni-header { padding: 36px 36px 28px; border-bottom: 1px solid var(--border-light); display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end; }
-    .edu-uni-header h3 { font-family: var(--font-display); font-size: 28px; font-weight: 800; letter-spacing: -0.7px; line-height: 1.15; }
-    .edu-uni-header .degree { font-size: 16px; color: var(--accent); font-weight: 600; margin-top: 6px; }
-    .edu-uni-header .edu-date { font-size: 13px; color: var(--text-tertiary); margin-top: 6px; }
-    .edu-uni-logo { width: 56px; height: 56px; border-radius: 12px; background: var(--bg); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 22px; font-weight: 800; color: var(--accent); border: 1px solid var(--border); }
-    .edu-hero-img { width: 100%; height: 320px; object-fit: cover; display: block; }
-    .edu-hero-wrap { position: relative; }
-    .edu-hero-caption { position: absolute; bottom: 16px; left: 20px; background: rgba(15,23,42,0.78); color: white; font-size: 12px; padding: 8px 14px; border-radius: 100px; backdrop-filter: blur(8px); font-weight: 500; letter-spacing: 0.2px; }
-    .edu-uni-body { padding: 32px 36px 36px; }
-    .edu-uni-body > p { font-size: 16px; color: var(--text-secondary); line-height: 1.8; margin-bottom: 20px; }
-    .edu-uni-body > p:first-of-type::first-line { color: var(--text); font-weight: 500; }
-    .edu-subsection { background: var(--bg); border: 1px solid var(--border); border-radius: 16px; padding: 32px; margin-top: 28px; }
-    .edu-subsection-label { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-display); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--accent); margin-bottom: 12px; }
-    .edu-subsection-label::before { content: ''; width: 16px; height: 1.5px; background: var(--accent); }
-    .edu-subsection h4 { font-family: var(--font-display); font-size: 22px; font-weight: 700; letter-spacing: -0.4px; margin-bottom: 14px; line-height: 1.3; }
-    .edu-subsection p { font-size: 15px; color: var(--text-secondary); line-height: 1.75; margin-bottom: 16px; }
-    .edu-stats-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 24px; }
-    .edu-stat-chip { padding: 8px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 100px; font-size: 12.5px; font-weight: 600; color: var(--text); }
-    .edu-stat-chip strong { color: var(--accent); margin-right: 6px; font-family: var(--font-display); }
-    .edu-media-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 20px; }
-    .edu-media-grid.three { grid-template-columns: repeat(3, 1fr); }
-    .edu-media-item { position: relative; border-radius: 12px; overflow: hidden; background: var(--surface); border: 1px solid var(--border); aspect-ratio: 4/3; }
-    .edu-media-item img, .edu-media-item video { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .edu-media-caption { position: absolute; bottom: 8px; left: 10px; right: 10px; background: rgba(15,23,42,0.82); color: white; font-size: 11px; padding: 5px 10px; border-radius: 6px; font-weight: 500; backdrop-filter: blur(6px); }
-    .edu-media-item.tall { aspect-ratio: 3/4; }
-    .edu-dissertation-layout { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; align-items: start; }
-    @media (max-width: 768px) { .edu-dissertation-layout { grid-template-columns: 1fr; } .edu-uni-header { grid-template-columns: 1fr; } }
-
-    /* BEYOND WORK — rich life storytelling */
-    .life-block { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 0; overflow: hidden; margin-bottom: 24px; }
-    .life-block.split { display: grid; grid-template-columns: 1.1fr 1fr; gap: 0; }
-    .life-block.split.reverse { grid-template-columns: 1fr 1.1fr; }
-    .life-block-img { position: relative; min-height: 320px; overflow: hidden; background: var(--bg); }
-    .life-block-img img, .life-block-img video { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .life-block-body { padding: 36px 40px; display: flex; flex-direction: column; justify-content: center; }
-    .life-block-label { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-display); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 2.5px; color: var(--accent); margin-bottom: 12px; }
-    .life-block-label::before { content: ''; width: 18px; height: 1.5px; background: var(--accent); }
-    .life-block-body h3 { font-family: var(--font-display); font-size: 28px; font-weight: 800; letter-spacing: -0.6px; line-height: 1.15; margin-bottom: 16px; }
-    .life-block-body h3 .emoji { display: inline-block; margin-right: 10px; font-size: 26px; vertical-align: -2px; }
-    .life-block-body p { font-size: 15.5px; color: var(--text-secondary); line-height: 1.75; margin-bottom: 14px; }
-    .life-block-body p strong { color: var(--text); font-weight: 600; }
-    .life-highlights { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-    .life-highlight-chip { padding: 7px 14px; background: var(--bg); border: 1px solid var(--border); border-radius: 100px; font-size: 12.5px; font-weight: 600; color: var(--text-secondary); }
-    .life-highlight-chip strong { color: var(--accent); margin-right: 5px; font-family: var(--font-display); }
-    .life-block-img-multi { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
-    .life-block-img-multi .life-img-cell { position: relative; aspect-ratio: 1/1; overflow: hidden; }
-    .life-block-img-multi .life-img-cell img, .life-block-img-multi .life-img-cell video { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .life-block-img-multi .life-img-cell img.focus-right { object-position: 75% center; }
-    .life-block-img-multi .life-img-cell img.focus-bottom { object-position: center 75%; }
-    .life-img-caption { position: absolute; bottom: 8px; left: 10px; right: 10px; background: rgba(15,23,42,0.82); color: white; font-size: 10.5px; padding: 4px 9px; border-radius: 6px; font-weight: 500; backdrop-filter: blur(6px); letter-spacing: 0.2px; }
-
-    /* Books — special card */
-    .books-block { background: linear-gradient(135deg, #FDF6E3 0%, #FFF8E7 100%); border: 1px solid #F4E4B8; border-radius: 20px; padding: 36px 40px; margin-bottom: 24px; }
-    .books-block .life-block-label { color: #8B5A00; }
-    .books-block .life-block-label::before { background: #8B5A00; }
-    .books-block h3 { font-family: var(--font-display); font-size: 28px; font-weight: 800; letter-spacing: -0.6px; line-height: 1.15; margin-bottom: 14px; color: #1F1611; }
-    .books-block > p { font-size: 15.5px; color: #5A4A36; line-height: 1.75; margin-bottom: 24px; max-width: 720px; }
-    .books-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px; }
-    .book-card { background: white; border: 1px solid #F4E4B8; border-radius: 14px; padding: 22px 24px; }
-    .book-card .book-title { font-family: var(--font-display); font-size: 17px; font-weight: 700; color: #1F1611; margin-bottom: 4px; line-height: 1.3; }
-    .book-card .book-author { font-size: 13px; color: #8B5A00; font-weight: 600; margin-bottom: 10px; letter-spacing: 0.2px; }
-    .book-card .book-takeaway { font-size: 14px; color: #5A4A36; line-height: 1.65; }
-    .books-cta { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; color: #8B5A00; font-weight: 600; text-decoration: none; padding: 6px 0; border-bottom: 1.5px solid transparent; transition: border-color 0.2s; }
-    .books-cta:hover { border-bottom-color: #8B5A00; color: #8B5A00; }
-
-    /* Media — film/tv/games card */
-    .media-block { background: var(--dark); color: #E2E8F0; border-radius: 20px; padding: 36px 40px; margin-bottom: 24px; }
-    .media-block .life-block-label { color: var(--accent-medium); }
-    .media-block .life-block-label::before { background: var(--accent-medium); }
-    .media-block h3 { font-family: var(--font-display); font-size: 28px; font-weight: 800; letter-spacing: -0.6px; color: #F8FAFC; margin-bottom: 14px; }
-    .media-block > p { font-size: 15px; color: #94A3B8; line-height: 1.75; margin-bottom: 26px; max-width: 720px; }
-    .media-cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-    .media-cat-title { font-family: var(--font-display); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--accent-medium); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
-    .media-cat-list { display: flex; flex-direction: column; gap: 7px; }
-    .media-cat-list li { font-size: 14.5px; color: #CBD5E1; padding-left: 14px; position: relative; list-style: none; line-height: 1.5; }
-    .media-cat-list li::before { content: '▸'; position: absolute; left: 0; color: var(--accent-medium); font-size: 10px; top: 4px; }
-
-    @media (max-width: 768px) {
-      .life-block.split, .life-block.split.reverse { grid-template-columns: 1fr; }
-      .life-block-img { min-height: 240px; }
-      .life-block-body { padding: 28px; }
-      .books-grid { grid-template-columns: 1fr; }
-      .media-cats { grid-template-columns: 1fr; gap: 18px; }
-      .books-block, .media-block { padding: 28px; }
-      .life-pair { grid-template-columns: 1fr !important; }
-    }
-
-    /* SPEAKING — talks section */
-    .talk-card { background: var(--dark); color: #E2E8F0; border-radius: 22px; overflow: hidden; position: relative; display: grid; grid-template-columns: 1.15fr 1fr; gap: 0; }
-    .talk-card-hero { position: relative; min-height: 460px; overflow: hidden; }
-    .talk-card-hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .talk-card-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 60%, rgba(15,23,42,0.5) 100%); pointer-events: none; }
-    .talk-card-hero-overlay { position: absolute; top: 24px; left: 24px; display: flex; flex-direction: column; gap: 10px; z-index: 2; }
-    .talk-card-pill { display: inline-flex; align-items: center; gap: 8px; background: rgba(15,23,42,0.78); color: #F8FAFC; padding: 7px 14px; border-radius: 100px; font-size: 12px; font-weight: 600; backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.12); width: fit-content; letter-spacing: 0.2px; }
-    .talk-card-pill.live::before { content: ''; width: 7px; height: 7px; background: #EF4444; border-radius: 50%; animation: pulse-dot 2s ease-in-out infinite; }
-    .talk-card-pill.gold { background: rgba(217,119,6,0.18); border-color: rgba(217,119,6,0.4); color: #FCD34D; }
-    .talk-card-body { padding: 44px 44px; display: flex; flex-direction: column; justify-content: center; }
-    .talk-card-event { font-family: var(--font-display); font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 2.5px; color: var(--accent-medium); margin-bottom: 14px; }
-    .talk-card-event::before { content: ''; display: inline-block; width: 18px; height: 1.5px; background: var(--accent-medium); vertical-align: middle; margin-right: 10px; }
-    .talk-card-body h3 { font-family: var(--font-display); font-size: 26px; font-weight: 800; letter-spacing: -0.5px; line-height: 1.2; color: #F8FAFC; margin-bottom: 12px; }
-    .talk-card-body h3 em { color: var(--accent-medium); font-style: italic; font-weight: 700; }
-    .talk-card-venue { font-size: 14px; color: #94A3B8; margin-bottom: 18px; font-weight: 500; }
-    .talk-card-venue strong { color: #CBD5E1; font-weight: 600; }
-    .talk-card-body p { font-size: 15px; color: #94A3B8; line-height: 1.7; margin-bottom: 14px; }
-    .talk-card-body p strong { color: #F1F5F9; font-weight: 600; }
-    .talk-topics { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-    .talk-topic-chip { padding: 6px 13px; background: rgba(94,234,212,0.10); border: 1px solid rgba(94,234,212,0.25); border-radius: 100px; font-size: 12px; font-weight: 600; color: var(--accent-medium); letter-spacing: 0.2px; }
-
-    /* Slide gallery */
-    .talk-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 18px; }
-    .talk-gallery-item { position: relative; aspect-ratio: 4/3; border-radius: 12px; overflow: hidden; background: var(--dark-surface); border: 1px solid rgba(255,255,255,0.08); transition: transform 0.3s, box-shadow 0.3s; cursor: pointer; }
-    .talk-gallery-item:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(0,0,0,0.35); }
-    .talk-gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s; }
-    .talk-gallery-item:hover img { transform: scale(1.04); }
-    .talk-gallery-caption { position: absolute; bottom: 10px; left: 12px; right: 12px; background: rgba(15,23,42,0.85); color: white; font-size: 11px; padding: 5px 10px; border-radius: 6px; font-weight: 500; backdrop-filter: blur(8px); letter-spacing: 0.2px; }
-
-    @media (max-width: 900px) {
-      .talk-card { grid-template-columns: 1fr; }
-      .talk-card-hero { min-height: 320px; }
-      .talk-card-body { padding: 32px; }
-      .talk-gallery { grid-template-columns: 1fr 1fr; }
-    }
-  </style>
+  <link rel="icon" href="media/monogram.svg">
+  <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/instrument-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Person","name":"Hamza Shahid Malik","alternateName":"Hamza Malik","jobTitle":"AI Product Manager","url":"https://hamzashahid4.github.io/personal-website/","image":"https://hamzashahid4.github.io/personal-website/media/hamza.webp","sameAs":["https://www.linkedin.com/in/hamza-shahid-malik/","https://github.com/hamzashahid4"],"worksFor":{"@type":"Organization","name":"Navid AI"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"University of Manchester"},{"@type":"CollegeOrUniversity","name":"University of Warwick"}],"knowsAbout":["Product management","Computer vision","Voice AI","Arabic language models","Lean manufacturing"]}
+  </script>
+  <noscript><style>.rail,.buttons,.menu{display:none}.stage{display:block}.project .visual{pointer-events:none}.project+.project{border-top:6px solid var(--paper)}.screen{pointer-events:none}</style></noscript>
+  <script src="portfolio.js" defer></script>
 </head>
-<body>
-
-<!-- NAVIGATION -->
-<nav class="nav" id="navbar">
-  <div class="nav-inner">
-    <a href="#hero" class="nav-logo">hamza<span>.</span></a>
-    <div class="nav-links" id="navLinks">
-      <a href="#about">About</a>
-      <a href="#career">Career</a>
-      <a href="#projects">Projects</a>
-      <a href="#speaking">Speaking</a>
-      <a href="#skills">Skills</a>
-      <a href="#education">Education</a>
-      <a href="#life">Life</a>
-      <a href="#contact" class="nav-cta">Get in Touch</a>
-    </div>
-    <button class="nav-mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</nav>
-
-<!-- HERO -->
-<section class="hero" id="hero">
-  <div class="container">
-    <div class="hero-inner">
-      <div class="hero-content">
-        <div class="hero-tag">Open to opportunities in the UK</div>
-        <h1>I build products<br>that <span class="accent">move the<br>needle.</span></h1>
-        <p class="hero-subtitle">AI Product Manager and Electrical Engineer with a track record of shipping real things — from the #1-ranked Arabic language model to a 52% inventory reduction across a manufacturing operation. Currently based in the UK and looking for my next challenge.</p>
-        <div class="hero-ctas">
-          <a href="#projects" class="btn-primary">Explore My Work <span>&#8595;</span></a>
-          <a href="#contact" class="btn-secondary">Get in Touch</a>
-        </div>
-        <div class="hero-stats">
-          <div>
-            <div class="hero-stat-number">#1</div>
-            <div class="hero-stat-label">Arabic LLM (7B class)</div>
-          </div>
-          <div>
-            <div class="hero-stat-number">9+</div>
-            <div class="hero-stat-label">Years of experience</div>
-          </div>
-          <div>
-            <div class="hero-stat-number">50K+</div>
-            <div class="hero-stat-label">Model downloads</div>
-          </div>
-          <div>
-            <div class="hero-stat-number">60+</div>
-            <div class="hero-stat-label">Team members led</div>
-          </div>
-        </div>
-      </div>
-      <div class="hero-photo">
-        <div class="hero-photo-frame">
-          <img src="images/hamza-profile.jpg" alt="Hamza Malik — AI Product Manager">
-        </div>
-        <div class="hero-photo-badge"><span>PMP</span> Certified</div>
+<body id="hero">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5.5 4.4a1.4 1.4 0 0 1 2.1-1.2l13 7.6a1.4 1.4 0 0 1 0 2.4l-13 7.6a1.4 1.4 0 0 1-2.1-1.2z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+    <symbol id="md" viewBox="0 0 32 32"><path d="m2 25 6-6c3-2 4 5 7 2 2-3 4-12 5-18 3 10 7 11 10 16v7c-4-3-5-8-8-9-2 0-2 10-8 10-4 0-3-6-7-3l-5 5Z" fill="currentColor" stroke="none"/><circle cx="7" cy="8" r="2.8" stroke="none" fill="#f04a52"/></symbol>
+    <symbol id="bayan-icon" viewBox="0 0 32 32"><path d="M5 8Q16-3 27 8L16 15Z" stroke="#13d5ce" stroke-width="3.4"/><path d="m3 13 10 6v10Q2 25 3 13Z" stroke-width="3.4"/><path d="m29 13-10 6v10q11-4 10-16Z" stroke="#1da9f4" stroke-width="3.4"/></symbol>
+    <symbol id="cat" viewBox="0 0 32 32"><path d="M5 15 4 4l8 6a16 16 0 0 1 8 0l8-6-1 11q6 14-11 14T5 15Z"/><circle cx="11" cy="17" r=".7"/><circle cx="21" cy="17" r=".7"/><path d="m15 21 1 1 1-1m-10 0-5-1m5 4-5 1m23-4 5-1m-5 4 5 1"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></symbol>
+  </svg>
+  <a class="skip" href="#projects">Skip to projects</a>
+  <header class="mast">
+    <div class="wrap mast-in">
+      <a href="#hero" class="brand"><img src="media/hamza.webp" alt="" width="44" height="44">Hamza Malik</a>
+      <nav aria-label="Main" id="navigation">
+        <a href="#projects" aria-current="location">Work</a>
+        <a href="#career">Experience</a>
+        <a href="#about">About</a>
+      </nav>
+      <div class="actions">
+        <a class="cv" href="Hamza%20Malik%20CV%202026%20-%20AI%20Product%20Manager.pdf" download="Hamza-Malik-CV.pdf"><span>Download&nbsp;</span>CV <svg aria-hidden="true"><use href="#download"/></svg></a>
+        <a class="pill talk" href="#contact">Let’s talk <svg aria-hidden="true"><use href="#out"/></svg></a>
+        <button type="button" class="menu" aria-label="Menu" aria-controls="navigation" aria-expanded="false"><svg aria-hidden="true"><use href="#menu"/></svg></button>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section id="about" style="padding: var(--section-pad) 0; background: var(--surface);">
-  <div class="container">
-    <div class="about-grid">
-      <div class="about-text reveal">
-        <div class="section-label">About Me</div>
-        <h2 class="section-title">Engineer first.<br>Builder always.</h2>
-        <p>I'm Hamza — an AI Product Manager, electrical engineer, and someone who believes the best work happens when you understand a problem deeply enough to simplify it. My career has taken an unconventional path, and I think that's exactly what makes it interesting.</p>
-        <p>I started with an engineering degree at the University of Manchester, where I learned to think in systems and solve problems from first principles. After graduating, I joined my family's manufacturing business in Riyadh — not as an observer, but as someone on the production floor every single day, timing processes, rearranging factory layouts, and introducing a Kaizen mindset that reduced waste by 45% and inventory by 52% in two years.</p>
-        <p>That hands-on, data-driven approach followed me into the AI world. At Navid, I led a team of engineers to build Yehia — a 7-billion parameter Arabic language model that achieved the #1 ranking on the OALL leaderboard, outperformed GPT-4o on multiple Arabic benchmarks, and was cited by KAUST in their AralingBench research paper. I didn't just manage the project — I wrote evaluation scripts, designed training pipelines, and presented to government ministries.</p>
-        <p>Now based in the UK, I'm looking for my next opportunity to build something meaningful at the intersection of AI and product strategy. I bring engineering rigour, a product mindset, and the kind of hustle you only develop when you've scaled a business from the ground up and shipped a language model.</p>
-        <div class="about-quote">
-          <p>"Hamza is a well-motivated student, who is not afraid of practical work."<br>— Judith Apsley, University of Manchester</p>
-        </div>
+  </header>
+  <main>
+    <section class="wrap intro" aria-labelledby="title">
+      <h1 id="title">AI Product Manager <em>&amp; builder<span>.</span></em></h1>
+      <div class="lede">
+        <p>I’m Hamza, an electrical engineer building voice AI for teams, coaching tools for my cricket club and a home app for my cats.</p>
+        <a href="#contact" class="availability"><i></i>Open to UK roles</a>
       </div>
-      <div class="about-highlight reveal reveal-delay-2">
-        <div class="about-highlight-item">
-          <div class="about-highlight-value">AI Product Manager</div>
-          <div class="about-highlight-label">Current focus</div>
-        </div>
-        <div class="about-highlight-item">
-          <div class="about-highlight-value">BSc + MSc</div>
-          <div class="about-highlight-label">Manchester (EEE) + Warwick (PM)</div>
-        </div>
-        <div class="about-highlight-item">
-          <div class="about-highlight-value">PMP Certified</div>
-          <div class="about-highlight-label">Project Management Institute, 2025</div>
-        </div>
-        <div class="about-highlight-item">
-          <div class="about-highlight-value">3 Languages</div>
-          <div class="about-highlight-label">English, Urdu, Arabic (conversational)</div>
-        </div>
-        <div class="about-highlight-item">
-          <div class="about-highlight-value">UK Based</div>
-          <div class="about-highlight-label">Open to roles across the UK</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CAREER -->
-<section id="career" style="padding: var(--section-pad) 0;">
-  <div class="container">
-    <div class="section-header reveal">
-      <div class="section-label">Career Journey</div>
-      <h2 class="section-title">From operations<br>to AI frontiers.</h2>
-      <p class="section-subtitle">Nine years of building, shipping, and leading — across manufacturing, project management, and generative AI.</p>
-    </div>
-    <div class="timeline">
-
-      <!-- NAVID -->
-      <div class="timeline-item current reveal">
-        <div class="timeline-dot"></div>
-        <div class="timeline-date">September 2023 — Present</div>
-        <div class="timeline-card">
-          <h3>Navid AI (نفيد)</h3>
-          <div class="role">AI Product Manager — Riyadh, Saudi Arabia</div>
-          <p>Led the end-to-end development of Yehia, a 7-billion parameter Arabic foundational model that achieved #1 on the Aragen Leaderboard for Arabic AI models under 26B parameters. Managed the full AI product lifecycle — from pre-training through fine-tuning to deployment — while coordinating cross-functional teams, defining roadmaps, and delivering PoCs for strategic clients including the Ministry of Interior and the Financial Academy. Led the 0-to-1 development and launch of Bayan RAG, an Arabic RAG B2B SaaS product delivered from concept to public launch in 4 months. Spearheaded the Arabic TTS Arena, the first open community-driven Text-to-Speech leaderboard for Arabic on HuggingFace, accumulating over 2,000 human preference votes in under 2 weeks. Increasingly, I build hands-on: I shipped a gated model playground end-to-end (FastAPI + React, deployed to AWS and Azure), built the LLM evaluation harnesses behind our products, and run cloud infrastructure myself — working with agentic coding tools like Claude Code.</p>
-          <div class="timeline-metrics">
-            <div class="metric">
-              <div class="metric-value">#1</div>
-              <div class="metric-label">OALL Ranking (7B)</div>
-            </div>
-            <div class="metric">
-              <div class="metric-value">50K+</div>
-              <div class="metric-label">HuggingFace Downloads</div>
-            </div>
-            <div class="metric">
-              <div class="metric-value">180B</div>
-              <div class="metric-label">Tokens Processed</div>
-            </div>
-          </div>
-          <div class="timeline-tags">
-            <span class="tag tag-accent">LLM Development</span>
-            <span class="tag tag-accent">Agile / Scrum</span>
-            <span class="tag">RAG</span>
-            <span class="tag">GRPO</span>
-            <span class="tag">Jira</span>
-            <span class="tag">Python</span>
-            <span class="tag">Kubernetes</span>
-            <span class="tag">HuggingFace</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- URBAN PREMIER - BOARD MEMBER -->
-      <div class="timeline-item reveal">
-        <div class="timeline-dot"></div>
-        <div class="timeline-date">January 2020 — October 2023</div>
-        <div class="timeline-card">
-          <h3>Urban Premier Industrial Co.</h3>
-          <div class="role">Production Manager &amp; Board Member — Riyadh, Saudi Arabia</div>
-          <p>Ran production operations for a 60+-person plant while serving on the board. Drove the adoption of Lean manufacturing and Continuous Improvement, cutting waste and defects by 45% and inventory by 52% in two years. Built and monitored the company-wide KPIs that enabled data-driven board-level decisions, and held machine downtime to just 0.5% of total runtime through a preventative-maintenance overhaul.</p>
-          <div class="timeline-metrics">
-            <div class="metric">
-              <div class="metric-value">60+</div>
-              <div class="metric-label">Workforce Overseen</div>
-            </div>
-            <div class="metric">
-              <div class="metric-value">0.5%</div>
-              <div class="metric-label">Machine Downtime Rate</div>
-            </div>
-            <div class="metric">
-              <div class="metric-value">Board</div>
-              <div class="metric-label">Level Governance</div>
-            </div>
-          </div>
-          <div class="timeline-tags">
-            <span class="tag tag-accent">Board Governance</span>
-            <span class="tag tag-accent">Strategic Oversight</span>
-            <span class="tag">Lean Manufacturing</span>
-            <span class="tag">Kaizen</span>
-            <span class="tag">KPI Development</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- URBAN PREMIER - PRODUCTION MANAGER ASSISTANT -->
-      <div class="timeline-item reveal">
-        <div class="timeline-dot"></div>
-        <div class="timeline-date">October 2016 — August 2019</div>
-        <div class="timeline-card">
-          <h3>Urban Premier Industrial Co.</h3>
-          <div class="role">Production Planner — Riyadh, Saudi Arabia</div>
-          <p>Managed and developed a team of 60 production personnel, providing training, guidance, and performance coaching to optimise output and ensure smooth day-to-day operations. Led Kaizen events and Continuous Improvement projects. Implemented Just-in-Time (JIT) inventory management to minimise waste and optimise inventory levels. Reduced product changeover time by 30% using Value Stream Mapping (VSM) and redesigning the factory floor layout. Implemented the 5S programme across the production planning area.</p>
-          <div class="timeline-metrics">
-            <div class="metric">
-              <div class="metric-value">45%</div>
-              <div class="metric-label">Waste Reduced</div>
-            </div>
-            <div class="metric">
-              <div class="metric-value">52%</div>
-              <div class="metric-label">Inventory Reduced</div>
-            </div>
-            <div class="metric">
-              <div class="metric-value">30%</div>
-              <div class="metric-label">Changeover Time Cut</div>
-            </div>
-          </div>
-          <div class="timeline-tags">
-            <span class="tag tag-accent">Lean Manufacturing</span>
-            <span class="tag tag-accent">Kaizen</span>
-            <span class="tag">Value Stream Mapping</span>
-            <span class="tag">JIT</span>
-            <span class="tag">5S</span>
-            <span class="tag">ERP Systems</span>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- PROJECTS -->
-<section id="projects" style="padding: var(--section-pad) 0; background: var(--surface);">
-  <div class="container">
-    <div class="section-header reveal">
-      <div class="section-label">Projects & Portfolio</div>
-      <h2 class="section-title">Things I've built<br>and shipped.</h2>
-      <p class="section-subtitle">From language models to evaluation pipelines, from industrial engineering to ML forecasting — here's what I've built and shipped.</p>
-    </div>
-    <div class="projects-grid">
-
-      <!-- FEATURED: Yehia -->
-      <div class="project-card featured reveal">
-        <div>
-          <div class="project-number">01</div>
-          <h3>Yehia-7B — Arabic Large Language Model</h3>
-          <p>Led the development of a 7-billion parameter Arabic foundational model from scratch. Applied GRPO (Group Relative Policy Optimization) training with a custom 3C3H reward metric. Yehia achieved the highest scores among Arabic and bilingual models in the KAUST AralingBench evaluation and was cited in their research paper.</p>
-          <div class="project-links">
-            <a href="https://huggingface.co/Navid-AI/Yehia-7B-preview" target="_blank" rel="noopener" class="project-link-btn primary">View on HuggingFace ↗</a>
-            <a href="https://huggingface.co/spaces/Navid-AI/Yehia-7B-preview" target="_blank" rel="noopener" class="project-link-btn secondary">Try Live Demo ↗</a>
-            <a href="https://arxiv.org/abs/2511.14295" target="_blank" rel="noopener" class="project-link-btn secondary">Read KAUST Paper ↗</a>
-          </div>
-          <div class="timeline-tags" style="margin-top: 16px;">
-            <span class="tag tag-accent">Product Lead</span>
-            <span class="tag">PyTorch</span>
-            <span class="tag">GRPO</span>
-            <span class="tag">HuggingFace</span>
-            <span class="tag">Kubernetes</span>
-            <span class="tag">Docker</span>
-          </div>
-        </div>
-        <div>
-          <div class="project-featured-stats">
-            <div class="pf-stat">
-              <div class="pf-stat-value">#1</div>
-              <div class="pf-stat-label">Aragen Leaderboard (under 26B)</div>
-            </div>
-            <div class="pf-stat">
-              <div class="pf-stat-value">50K+</div>
-              <div class="pf-stat-label">Downloads on HuggingFace</div>
-            </div>
-            <div class="pf-stat">
-              <div class="pf-stat-value">74.0</div>
-              <div class="pf-stat-label">AralingBench Average Score</div>
-            </div>
-            <div class="pf-stat">
-              <div class="pf-stat-value">9 mo</div>
-              <div class="pf-stat-label">Pre-training Completion</div>
-            </div>
-          </div>
-          <p style="margin-top: 20px; font-size: 13px; color: #64748B; font-style: italic;">"Yehia has consistently ranked among top performing Arabic models across multiple benchmarks in our evaluation." — KAUST AralingBench Paper</p>
-        </div>
-      </div>
-
-      <!-- Bayan RAG -->
-      <div class="project-card reveal reveal-delay-1">
-        <div class="project-number">02</div>
-        <h3>Bayan RAG — Arabic Enterprise RAG Platform</h3>
-        <p>Led the 0-to-1 development and launch of Bayan, an Arabic Retrieval-Augmented Generation B2B SaaS product, taking it from concept to public launch in 4 months. Bayan transforms static enterprise documents into intelligent conversations — secure, on-prem deployable, sub-second latency, and tailored for legal, government, and enterprise knowledge bases.</p>
-        <div class="timeline-metrics">
-          <div class="metric"><div class="metric-value">4 mo</div><div class="metric-label">Concept to Launch</div></div>
-          <div class="metric"><div class="metric-value">&lt;1s</div><div class="metric-label">Latency at Load</div></div>
-          <div class="metric"><div class="metric-value">On-Prem</div><div class="metric-label">Deployment Model</div></div>
-        </div>
-        <div class="project-links">
-          <a href="https://navid.sa/bayan-rag/" target="_blank" rel="noopener" class="project-link-btn primary">Visit Bayan ↗</a>
-        </div>
-        <div class="timeline-tags">
-          <span class="tag tag-accent">Product Lead</span>
-          <span class="tag">RAG</span>
-          <span class="tag">On-Prem</span>
-          <span class="tag">B2B SaaS</span>
-          <span class="tag">Enterprise AI</span>
-        </div>
-      </div>
-
-      <!-- Arabic RAG Leaderboard -->
-      <div class="project-card reveal reveal-delay-2">
-        <div class="project-number">03</div>
-        <h3>First Arabic RAG Leaderboard</h3>
-        <p>Spearheaded the creation of the first-ever Arabic Retrieval-Augmented Generation leaderboard. Designed evaluation datasets and custom metrics to benchmark reranking models, supporting enterprise model selection across the Middle East.</p>
-        <div class="project-links">
-          <a href="https://huggingface.co/blog/Navid-AI/arabic-rag-leaderboard" target="_blank" rel="noopener" class="project-link-btn primary">Read the Announcement ↗</a>
-        </div>
-        <div class="timeline-tags">
-          <span class="tag tag-accent">Initiative Owner</span>
-          <span class="tag">RAG</span>
-          <span class="tag">HuggingFace</span>
-          <span class="tag">NLP</span>
-        </div>
-      </div>
-
-      <!-- Evaluation Pipeline -->
-      <div class="project-card reveal reveal-delay-1">
-        <div class="project-number">04</div>
-        <h3>LLM Evaluation Pipeline</h3>
-        <p>Developed an automated evaluation pipeline for Arabic LLMs with custom categories relevant to Saudi Arabia, incorporating scoring rubrics for hallucinations, linguistic capabilities, and coherence. Authored Python code using ChatGPT as an evaluative judge.</p>
-        <div class="timeline-tags">
-          <span class="tag tag-accent">Developer</span>
-          <span class="tag">Python</span>
-          <span class="tag">OpenAI</span>
-          <span class="tag">Evaluation</span>
-        </div>
-      </div>
-
-      <!-- Mulhem Scrum -->
-      <div class="project-card reveal reveal-delay-2">
-        <div class="project-number">05</div>
-        <h3>Mulhem — Scrum-Led LLM Delivery</h3>
-        <p>Spearheaded the development of the first locally-trained Arabic LLM in Saudi Arabia using a Scrum environment. Delivered on time and 10% under budget through effective agile planning and stakeholder coordination.</p>
-        <div class="timeline-tags">
-          <span class="tag tag-accent">Scrum Lead</span>
-          <span class="tag">Jira</span>
-          <span class="tag">Agile</span>
-          <span class="tag">Budget Mgmt</span>
-        </div>
-      </div>
-
-      <!-- Power Load Forecasting -->
-      <div class="project-card reveal reveal-delay-1">
-        <div class="project-number">06</div>
-        <h3>Power Load Forecasting with ML</h3>
-        <p>Designed and deployed a complete ML pipeline using 20 years of power plant data to predict short-term power loads. Applied feature engineering, time-series analysis, and regression models. BSc final year project at University of Manchester.</p>
-        <div class="timeline-tags">
-          <span class="tag tag-accent">Researcher</span>
-          <span class="tag">Matlab</span>
-          <span class="tag">ML</span>
-          <span class="tag">Time-Series</span>
-        </div>
-      </div>
-
-      <!-- Cooling Water -->
-      <div class="project-card reveal reveal-delay-2">
-        <div class="project-number">07</div>
-        <h3>Cooling System Overhaul</h3>
-        <p>Executed a full overhaul of a closed-loop cooling line worth $145,000 in under 3 months. Designed new chiller integration and pipe layout to keep injection moulding machines operating in Middle Eastern heat conditions.</p>
-        <div class="timeline-tags">
-          <span class="tag tag-accent">Project Lead</span>
-          <span class="tag">Engineering</span>
-          <span class="tag">$145K Budget</span>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ACHIEVEMENTS -->
-<section id="achievements" class="dark-section" style="padding: var(--section-pad) 0;">
-  <div class="container">
-    <div class="section-header reveal">
-      <div class="section-label">Achievements</div>
-      <h2 class="section-title">Milestones that<br>matter.</h2>
-      <p class="section-subtitle">Recognitions, benchmarks, and moments I'm proud of.</p>
-    </div>
-    <div class="achievements-grid">
-      <div class="achievement-card reveal">
-        <div class="achievement-icon">&#127942;</div>
-        <h4>#1 on Aragen Leaderboard</h4>
-        <p>Yehia achieved #1 on the Aragen Leaderboard for Arabic AI models under 26B parameters, using a custom GRPO reinforcement learning technique with a proprietary reward metric.</p>
-        <div class="achievement-source">Aragen Leaderboard · HuggingFace</div>
-      </div>
-      <div class="achievement-card reveal reveal-delay-1">
-        <div class="achievement-icon">&#128218;</div>
-        <h4>Cited by KAUST</h4>
-        <p>Yehia was cited as a consistently top-performing model in the AralingBench research paper by King Abdullah University of Science and Technology.</p>
-        <a href="https://arxiv.org/abs/2511.14295" target="_blank" rel="noopener" class="achievement-source-link">KAUST · ArXiv 2511.14295 ↗</a>
-      </div>
-      <div class="achievement-card reveal reveal-delay-2">
-        <div class="achievement-icon">&#127919;</div>
-        <h4>Outperformed GPT-4o</h4>
-        <p>Yehia-7B outperformed GPT-4o, Gemini, Claude, and DeepSeek-V3 across multiple Arabic language categories in the King Salman Academy Balsam benchmark.</p>
-        <div class="achievement-source">Balsam · KSAA</div>
-      </div>
-      <div class="achievement-card reveal">
-        <div class="achievement-icon">&#128200;</div>
-        <h4>IDC Innovators Feature</h4>
-        <p>Drove market visibility for Navid, securing the company's feature in the IDC Innovators report through analyst engagement and marketing collaboration.</p>
-        <div class="achievement-source">IDC · Market Research</div>
-      </div>
-      <div class="achievement-card reveal reveal-delay-1">
-        <div class="achievement-icon">&#128176;</div>
-        <h4>500M SAR Partnership</h4>
-        <p>Navid secured a landmark 500 million SAR contract with Maaden to localise AI cloud computing services in Saudi Arabia — a milestone for the company's growth.</p>
-        <div class="achievement-source">Navid · Maaden</div>
-      </div>
-      <div class="achievement-card reveal reveal-delay-2">
-        <div class="achievement-icon">&#9999;&#65039;</div>
-        <h4>PMP Certification</h4>
-        <p>Earned the Project Management Professional certification from PMI, combining practical experience with deep study of the PMBOK Guide and agile methodologies.</p>
-        <div class="achievement-source">PMI · August 2025</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- SPEAKING -->
-<section id="speaking" style="padding: var(--section-pad) 0; background: var(--surface);">
-  <div class="container">
-    <div class="section-header reveal">
-      <div class="section-label">Speaking</div>
-      <h2 class="section-title">On stage.</h2>
-      <p class="section-subtitle">Sharing what we're building, what we're learning, and where Arabic AI is heading — for the people shaping the next chapter of the region's tech story.</p>
-    </div>
-
-    <div class="talk-card reveal">
-      <div class="talk-card-hero">
-        <img src="images/talks/dga-summit-finetuning-hero.jpg" alt="Hamza speaking at the Digital Government Authority Summit at the Ritz-Carlton Riyadh" loading="lazy">
-        <div class="talk-card-hero-overlay">
-          <span class="talk-card-pill gold">&#127942; Featured Talk</span>
-          <span class="talk-card-pill">December 2023</span>
-        </div>
-      </div>
-      <div class="talk-card-body">
-        <div class="talk-card-event">Digital Government Authority Summit</div>
-        <h3>The Power of Large Language Models <em>&amp; the significance of Fine-Tuning</em></h3>
-        <div class="talk-card-venue"><strong>The Ritz-Carlton, Riyadh</strong> &nbsp;·&nbsp; Digital Saudi Pavilion</div>
-        <p>I was <strong>among the first speakers in the Kingdom</strong> to take the stage on the power of Large Language Models and the significance of fine-tuning for enterprise — at a moment when most organisations were still figuring out what an LLM even was.</p>
-        <p>Walked the audience through how LLMs work under the hood, why fine-tuning matters for delivering tailored business outcomes, and how we'd applied these techniques inside Mulhem to deliver Arabic-native solutions for customer interactions, data analysis, automation, and multilingual support.</p>
-        <div class="talk-topics">
-          <span class="talk-topic-chip">Large Language Models</span>
-          <span class="talk-topic-chip">Fine-Tuning</span>
-          <span class="talk-topic-chip">Enterprise AI</span>
-          <span class="talk-topic-chip">Arabic NLP</span>
-          <span class="talk-topic-chip">Mulhem</span>
-        </div>
-        <div class="talk-gallery">
-          <div class="talk-gallery-item">
-            <img src="images/talks/dga-summit-power-of-llms.jpg" alt="Slide: The Power of Large Language Models — Business Transformation" loading="lazy">
-            <div class="talk-gallery-caption">The Power of LLMs</div>
-          </div>
-          <div class="talk-gallery-item">
-            <img src="images/talks/dga-summit-llms-intro.jpg" alt="Slide: How LLMs work — advanced AI models trained on vast amounts of text" loading="lazy">
-            <div class="talk-gallery-caption">How LLMs Work</div>
-          </div>
-          <div class="talk-gallery-item">
-            <img src="images/talks/dga-summit-panel.jpg" alt="Hamza on the panel discussion at the DGA Summit" loading="lazy">
-            <div class="talk-gallery-caption">Panel Discussion</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- SKILLS -->
-<section id="skills" style="padding: var(--section-pad) 0;">
-  <div class="container">
-    <div class="section-header reveal">
-      <div class="section-label">Skills & Tools</div>
-      <h2 class="section-title">What I work with.</h2>
-      <p class="section-subtitle">A blend of technical depth and leadership capability — from writing Python to running Scrum sprints.</p>
-    </div>
-    <div class="skills-grid">
-      <div class="skill-group reveal">
-        <h4><span class="skill-group-icon" style="background: #DBEAFE; color: #1D4ED8;">&#129302;</span> Gen AI & LLMs</h4>
-        <div class="skill-tags">
-          <span class="skill-tag">RAG</span>
-          <span class="skill-tag">OpenAI</span>
-          <span class="skill-tag">Anthropic</span>
-          <span class="skill-tag">LangChain</span>
-          <span class="skill-tag">LangGraph</span>
-          <span class="skill-tag">HuggingFace</span>
-          <span class="skill-tag">Grok</span>
-          <span class="skill-tag">vLLM</span>
-          <span class="skill-tag">GRPO</span>
-          <span class="skill-tag">Fine-Tuning</span>
-        </div>
-      </div>
-      <div class="skill-group reveal reveal-delay-1">
-        <h4><span class="skill-group-icon" style="background: #FEE2E2; color: #DC2626;">&#9729;&#65039;</span> Cloud & DevOps</h4>
-        <div class="skill-tags">
-          <span class="skill-tag">Kubernetes</span>
-          <span class="skill-tag">Docker</span>
-          <span class="skill-tag">AWS</span>
-          <span class="skill-tag">Azure</span>
-          <span class="skill-tag">GCP</span>
-          <span class="skill-tag">Runpod</span>
-          <span class="skill-tag">GitHub Actions</span>
-          <span class="skill-tag">VS Code</span>
-          <span class="skill-tag">Cursor</span>
-          <span class="skill-tag">Claude Code</span>
-        </div>
-      </div>
-      <div class="skill-group reveal reveal-delay-2">
-        <h4><span class="skill-group-icon" style="background: #D1FAE5; color: #059669;">&#128187;</span> Programming</h4>
-        <div class="skill-tags">
-          <span class="skill-tag">Python</span>
-          <span class="skill-tag">SQL</span>
-          <span class="skill-tag">Matlab</span>
-          <span class="skill-tag">PyTorch (basic)</span>
-          <span class="skill-tag">HTML / CSS / JS</span>
-        </div>
-      </div>
-      <div class="skill-group reveal reveal-delay-3">
-        <h4><span class="skill-group-icon" style="background: #FEF3C7; color: #D97706;">&#128736;&#65039;</span> Project & Stakeholder Management</h4>
-        <div class="skill-tags">
-          <span class="skill-tag">Jira</span>
-          <span class="skill-tag">Confluence</span>
-          <span class="skill-tag">Notion</span>
-          <span class="skill-tag">Slack</span>
-          <span class="skill-tag">Agile / Scrum</span>
-          <span class="skill-tag">Client Workshops</span>
-          <span class="skill-tag">Cross-functional Leadership</span>
-          <span class="skill-tag">Lean / Kaizen</span>
-          <span class="skill-tag">PMBOK</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- EDUCATION -->
-<section id="education" style="padding: var(--section-pad) 0; background: var(--surface);">
-  <div class="container">
-    <div class="section-header reveal">
-      <div class="section-label">Education</div>
-      <h2 class="section-title">Where it all started.</h2>
-      <p class="section-subtitle">Two world-class universities that shaped how I think, build, and lead.</p>
-    </div>
-    <!-- MANCHESTER — rich block -->
-    <div class="edu-uni-block reveal">
-      <div class="edu-hero-wrap">
-        <img src="images/education/manchester-study-room.jpg" alt="Manchester study room with Whitworth Hall view" class="edu-hero-img" loading="lazy">
-        <div class="edu-hero-caption">A study room overlooking Whitworth Hall — Manchester</div>
-      </div>
-      <div class="edu-uni-header">
-        <div>
-          <h3>University of Manchester</h3>
-          <div class="degree">BSc Electrical and Electronic Engineering</div>
-          <div class="edu-date">September 2013 — September 2016</div>
-        </div>
-        <div class="edu-uni-logo">M</div>
-      </div>
-      <div class="edu-uni-body">
-        <p>Manchester was the first move away from home — and a life-defining 3 years in a city built for students. Three world-class universities within walking distance, students from all over the world, and I was lucky to be at the best one. The city itself is hard to put into words: vibrant, unpretentious, and the perfect place to figure out who you are.</p>
-        <p>The Electrical and Electronic Engineering degree was the perfect challenge. I went deep across magnetic fields, power systems, control theory, robotics, machine learning, and software — a broad and rigorous introduction to the discipline that taught me how to think in systems and solve problems from first principles.</p>
-
-        <!-- BUGGY SUBSECTION -->
-        <div class="edu-subsection">
-          <div class="edu-subsection-label">Year 2 Group Project</div>
-          <h4>The Embedded Systems Group Project — building an autonomous buggy from scratch</h4>
-          <p>This was my first real team build with people from all over the world. We took an autonomous buggy from a pile of components to a finished racer — picking parts, cutting the chassis, designing circuits in Multisim, soldering capacitors and resistors onto our own boards, then writing the embedded code that drove the sensors and motors.</p>
-          <p>The whole class divided into teams and we all converged on a single competition: a series of tracks designed with bridges, moving parts, and unexpected obstacles. Every team's buggy was timed, and the fastest progressed through the rounds. <strong style="color: var(--text);">Our team made the top 20.</strong></p>
-          <div class="edu-stats-row">
-            <span class="edu-stat-chip"><strong>AutoCAD</strong> chassis design</span>
-            <span class="edu-stat-chip"><strong>Multisim</strong> circuits</span>
-            <span class="edu-stat-chip"><strong>Embedded C</strong> coding</span>
-            <span class="edu-stat-chip"><strong>Top 20</strong> finish</span>
-          </div>
-          <div class="edu-media-grid">
-            <div class="edu-media-item">
-              <img src="images/education/buggy-team.jpg" alt="Buggy project team planning at the whiteboard" loading="lazy">
-              <div class="edu-media-caption">The team — planning week</div>
-            </div>
-            <div class="edu-media-item">
-              <video src="images/education/buggy-demo-1.mp4" autoplay muted loop playsinline></video>
-              <div class="edu-media-caption">Buggy in motion</div>
-            </div>
-            <div class="edu-media-item">
-              <video src="images/education/buggy-demo-2.mp4" autoplay muted loop playsinline></video>
-              <div class="edu-media-caption">Track lap</div>
-            </div>
-            <div class="edu-media-item">
-              <img src="images/education/buggy-retrospective.jpg" alt="Project retrospective notes — what we learnt" loading="lazy">
-              <div class="edu-media-caption">Retrospective — what we learnt</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- DISSERTATION SUBSECTION -->
-        <div class="edu-subsection">
-          <div class="edu-subsection-label">Final Year Dissertation</div>
-          <h4>Advanced Demand Profiling and Management for Smart Grids</h4>
-          <p style="font-size: 14px; color: var(--text-tertiary); margin-bottom: 18px;">Supervised by Prof. Jovica Milanovic · April 2016 · School of Electrical and Electronic Engineering</p>
-          <div class="edu-dissertation-layout">
-            <div>
-              <p>I built an Artificial Neural Network framework in MATLAB for load disaggregation and demand forecasting in smart grids. The work introduced a probabilistic framework for predicting the Dynamic Response of Demand at bulk supply points and demonstrated the critical role of reactive power (Q) measurements in achieving high-accuracy load estimation.</p>
-              <p>It was my first real taste of an end-to-end ML pipeline — feature engineering, training, validation, deployment — the same instincts I now apply to enterprise Generative AI.</p>
-              <div class="edu-stats-row">
-                <span class="edu-stat-chip"><strong>22,500</strong> training sets</span>
-                <span class="edu-stat-chip"><strong>5,625</strong> validation sets</span>
-                <span class="edu-stat-chip"><strong>ANN</strong> + MATLAB</span>
-                <span class="edu-stat-chip"><strong>4</strong> case studies</span>
-              </div>
-              <div class="edu-media-grid" style="grid-template-columns: 1fr 1fr;">
-                <div class="edu-media-item">
-                  <img src="images/education/dissertation-matlab-ann.jpg" alt="MATLAB Neural Network training screen" loading="lazy">
-                  <div class="edu-media-caption">MATLAB ANN training</div>
-                </div>
-                <div class="edu-media-item">
-                  <img src="images/education/dissertation-bound-copies.jpg" alt="Bound dissertation copies" loading="lazy">
-                  <div class="edu-media-caption">Bound and submitted</div>
-                </div>
+    </section>
+    <section class="wrap showcase" id="projects" aria-label="Selected work" aria-roledescription="carousel">
+      <a class="skip" href="#career">Skip to experience</a>
+      <div class="pinned">
+        <div class="stage">
+          <article class="project motion" aria-labelledby="motion-title" data-id="motion-dynamics">
+            <div class="copy">
+              <div class="category">Sports tech <b>·</b> Computer vision</div>
+              <h2 id="motion-title">Motion Dynamics</h2>
+              <p>I built a cricket platform for Whittington CC that turns net footage into ball-by-ball replays and helps captains pick their side.</p>
+              <div class="buttons">
+                <button class="pill demo" data-mode="demo"><svg aria-hidden="true"><use href="#play"/></svg>Watch demo</button>
+                <a href="#motion-dynamics" data-mode="story">Case study <svg aria-hidden="true"><use href="#out"/></svg></a>
               </div>
             </div>
-            <div class="edu-media-item tall">
-              <img src="images/education/dissertation-cover.jpg" alt="Dissertation cover — Advanced Demand Profiling and Management for Smart Grids" loading="lazy">
-              <div class="edu-media-caption">The cover page</div>
+            <div class="visual">
+              <button class="screen cricket" data-mode="demo" aria-label="Open the Motion Dynamics Film Room demo">
+                <img src="media/platform.webp" fetchpriority="high" alt="Motion Dynamics Film Room for Whittington Cricket Club, with the list of shots and a replay of Hamza batting." width="1440" height="960">
+                <span class="inset"><video muted playsinline loop preload="none" poster="media/drive.webp" aria-hidden="true" tabindex="-1" data-src="media/film-room.mp4"></video></span>
+              </button>
             </div>
-          </div>
-        </div>
-
-        <!-- MANCHESTER MOMENTS -->
-        <div class="edu-subsection">
-          <div class="edu-subsection-label">Beyond the Lectures</div>
-          <h4>Three years of Manchester</h4>
-          <p>Active in the Squash Society and the Pakistan Society. Lab work with oscilloscopes and signal generators in the EEE department, late nights debugging code, and graduating in front of Whitworth Hall in a moment I'll never forget.</p>
-          <div class="edu-media-grid three">
-            <div class="edu-media-item">
-              <img src="images/education/manchester-graduation.jpg" alt="Graduation in robes outside Whitworth Hall, Manchester" loading="lazy">
-              <div class="edu-media-caption">Graduation day</div>
+          </article>
+          <article class="project bayan" aria-labelledby="bayan-title" data-id="bayan">
+            <div class="copy">
+              <div class="category">Enterprise software <b>·</b> Voice AI</div>
+              <h2 id="bayan-title">Bayan</h2>
+              <p>I’m building advanced voice mode for Bayan, an AI workspace where teams can edit documents, update tasks and review requests in Arabic or English.</p>
+              <div class="buttons">
+                <button class="pill demo" data-mode="demo"><svg aria-hidden="true"><use href="#play"/></svg>Watch demo</button>
+                <a href="#bayan" data-mode="story">Case study <svg aria-hidden="true"><use href="#out"/></svg></a>
+              </div>
             </div>
-            <div class="edu-media-item">
-              <img src="images/education/buggy-oscilloscope.jpg" alt="Lab oscilloscope showing waveform signals" loading="lazy">
-              <div class="edu-media-caption">EEE lab work</div>
+            <div class="visual">
+              <button class="screen voice" data-mode="demo" aria-label="Open the Bayan advanced voice mode demo">
+                <video muted playsinline loop preload="none" poster="media/voice.webp" data-src="media/bayan.mp4" tabindex="-1" aria-hidden="true"></video>
+              </button>
             </div>
-            <div class="edu-media-item">
-              <img src="images/education/manchester-graduation-friends.png" alt="With a friend on graduation day in Manchester" loading="lazy">
-              <div class="edu-media-caption">With Raheeb — degree day</div>
+          </article>
+          <article class="project catcam" aria-labelledby="catcam-title" data-id="catcam">
+            <div class="copy">
+              <div class="category">Personal project <b>·</b> Raspberry Pi</div>
+              <h2 id="catcam-title">CatCam</h2>
+              <p>I wanted to check on Marble and Zeus while I was out. The camera app on my Raspberry Pi grew into a shared diary for activity, weight and daily care.</p>
+              <div class="buttons">
+                <button class="pill demo" data-mode="demo"><svg aria-hidden="true"><use href="#play"/></svg>View slideshow</button>
+                <a href="#catcam" data-mode="story">Case study <svg aria-hidden="true"><use href="#out"/></svg></a>
+              </div>
             </div>
+            <div class="visual">
+              <button class="phones" data-mode="demo" aria-label="Open the CatCam slideshow">
+                <img src="media/activity.webp" alt="Hourly activity from one camera" width="760" height="1620">
+                <img src="media/routine.webp" alt="CatCam's care reminders" width="760" height="1620">
+                <img src="media/growth.webp" alt="Weekly weight changes for Marble and Zeus" width="760" height="1620">
+              </button>
+            </div>
+          </article>
+          <button type="button" class="pause" aria-label="Pause preview" hidden><svg aria-hidden="true"><use href="#pause"/></svg></button>
+        </div>
+        <div class="rail">
+          <div class="choices" role="group" aria-label="Choose project">
+            <button aria-pressed="true"><svg class="icon-md" aria-hidden="true"><use href="#md"/></svg>Motion Dynamics</button>
+            <button aria-pressed="false"><svg aria-hidden="true"><use href="#bayan-icon"/></svg>Bayan</button>
+            <button aria-pressed="false"><svg aria-hidden="true"><use href="#cat"/></svg>CatCam</button>
+          </div>
+          <div class="paging">
+            <span class="hint"><svg class="down" aria-hidden="true"><use href="#arrow"/></svg> Scroll to explore</span>
+            <span class="count" aria-live="polite"><span>01</span> / 03</span>
+            <button class="round prev" aria-label="Previous project"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            <button class="round next" aria-label="Next project"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
           </div>
         </div>
       </div>
-    </div>
-
-    <!-- WARWICK -->
-    <div class="edu-uni-block reveal reveal-delay-1">
-      <div class="edu-uni-header">
-        <div>
-          <h3>University of Warwick</h3>
-          <div class="degree">MSc Programme and Project Management</div>
-          <div class="edu-date">September 2019 — September 2020</div>
+    </section>
+    <noscript><div class="wrap links">
+      <a href="media/film-room.mp4" class="underline">Watch Motion Dynamics</a>
+      <a href="media/bayan.mp4" class="underline">Watch Bayan</a>
+      <a href="media/routine.webp" class="underline">View CatCam</a>
+    </div></noscript>
+    <section class="wrap block" id="career" aria-labelledby="experience">
+      <div class="split">
+        <div class="section-intro">
+          <div class="eyebrow">Experience</div>
+          <h2 id="experience">From the factory<br> floor to <em>AI.</em></h2>
+          <a class="underline" href="Hamza%20Malik%20CV%202026%20-%20AI%20Product%20Manager.pdf" download="Hamza-Malik-CV.pdf">Download CV <svg aria-hidden="true"><use href="#download"/></svg></a>
         </div>
-        <div class="edu-uni-logo" style="color: #7C3AED;">W</div>
-      </div>
-      <div class="edu-uni-body">
-        <p>Warwick connected the dots between my engineering skills and leadership ambitions. The MSc gave me formal frameworks for Kaizen, Value Stream Mapping, TQM, and Root Cause Analysis — tools I'd already been using instinctively in operations, now with academic rigour behind them. Network planning, supplier strategy, and risk management all became second nature here.</p>
-        <p>It was also where I fell in love with running during COVID lockdowns — a habit that eventually led to a full marathon in Riyadh in 2025.</p>
-        <div class="edu-stats-row">
-          <span class="edu-stat-chip"><strong>TQM</strong> + Kaizen</span>
-          <span class="edu-stat-chip"><strong>VSM</strong> + RCA</span>
-          <span class="edu-stat-chip"><strong>CI-Edge</strong> capstone project</span>
-          <span class="edu-stat-chip"><strong>Network</strong> planning</span>
-        </div>
-        <div class="edu-media-grid three">
-          <div class="edu-media-item">
-            <img src="images/education/warwick-cohort.jpg" alt="Warwick MSc cohort group photo" loading="lazy">
-            <div class="edu-media-caption">The MSc cohort</div>
-          </div>
-          <div class="edu-media-item">
-            <img src="images/education/warwick-network-planning.jpg" alt="Warwick MSc Network Planning coursework" loading="lazy">
-            <div class="edu-media-caption">Network Planning coursework</div>
-          </div>
-          <div class="edu-media-item">
-            <img src="images/education/warwick-network-diagram.jpg" alt="Warwick MSc Network Diagram project" loading="lazy">
-            <div class="edu-media-caption">Project Network Diagrams</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- CERTIFICATIONS -->
-    <div style="margin-top: 48px;">
-      <h3 style="font-family: var(--font-display); font-size: 20px; font-weight: 700; margin-bottom: 20px;" class="reveal">Certifications</h3>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
-        <div class="edu-card reveal" style="padding: 20px 24px;">
-          <div style="font-weight: 700; font-size: 15px; margin-bottom: 2px;">Project Management Professional (PMP)</div>
-          <div style="font-size: 13px; color: var(--text-secondary);">PMI · Credential #4173295 · Aug 2025</div>
-          <div class="cert-actions">
-            <a href="PMP_Certificate.pdf" target="_blank" rel="noopener" class="cert-link">View Certificate ↗</a>
-            <a href="https://www.credly.com/badges/c70bf0af-cc33-470f-8a84-ca3ab79ec8d0/public_url" target="_blank" rel="noopener" class="cert-link">Verify on Credly ↗</a>
-          </div>
-        </div>
-        <div class="edu-card reveal reveal-delay-1" style="padding: 20px 24px;">
-          <div style="font-weight: 700; font-size: 15px; margin-bottom: 2px;">AWS Partner: Sales Accreditation</div>
-          <div style="font-size: 13px; color: var(--text-secondary);">Amazon Web Services</div>
-        </div>
-        <div class="edu-card reveal reveal-delay-2" style="padding: 20px 24px;">
-          <div style="font-weight: 700; font-size: 15px; margin-bottom: 2px;">Responsible AI Practices</div>
-          <div style="font-size: 13px; color: var(--text-secondary);">Amazon Web Services</div>
-        </div>
-        <div class="edu-card reveal reveal-delay-3" style="padding: 20px 24px;">
-          <div style="font-weight: 700; font-size: 15px; margin-bottom: 2px;">Systematic Injection Molding</div>
-          <div style="font-size: 13px; color: var(--text-secondary);">RJG Technologies · Feb 2019</div>
+        <div class="jobs">
+          <article>
+            <div class="job-head"><h3>Navid AI</h3><span>Sep 2023 – Present</span></div>
+            <p class="role">AI Product Manager</p>
+            <p>I took Bayan from concept to public launch in four months. I own the roadmap, work with enterprise customers and built the tools that let people act on a record from a conversation.</p>
+            <p>I hired and led the team behind Yehia-7B, an Arabic language model with over 50,000 downloads. I wrote evaluation scripts and built a playground so teams could compare models on their own tasks.</p>
+            <div class="links">
+              <a href="https://huggingface.co/Navid-AI/Yehia-7B-preview" class="underline">Yehia on Hugging Face <svg aria-hidden="true"><use href="#out"/></svg></a>
+              <a href="https://arxiv.org/abs/2511.14295" class="underline">AralingBench paper <svg aria-hidden="true"><use href="#out"/></svg></a>
+            </div>
+          </article>
+          <article>
+            <div class="job-head"><h3>Urban Premier Industrial Co.</h3><span>Jan 2020 – Oct 2023</span></div>
+            <p class="role">Production Manager &amp; Board Member</p>
+            <p>I ran a plant with over 60 people and brought production data into board decisions. Over two years we cut inventory by 52% and waste and defects by 45%. A preventative maintenance programme kept machine downtime to 0.5%.</p>
+          </article>
+          <article>
+            <div class="job-head"><h3>Urban Premier Industrial Co.</h3><span>Oct 2016 – Aug 2019</span></div>
+            <p class="role">Production Planner</p>
+            <p>I mapped the steps between production runs with the team on the factory floor. We changed the layout and cut product changeover time by 30%.</p>
+          </article>
+          <details id="education">
+            <summary>Education &amp; credentials</summary>
+            <ul>
+              <li>MSc Programme and Project Management, University of Warwick, 2020</li>
+              <li>BSc Electrical and Electronic Engineering, University of Manchester, 2016</li>
+              <li>Project Management Professional (PMP), 2025 · <a href="https://www.credly.com/badges/c70bf0af-cc33-470f-8a84-ca3ab79ec8d0/public_url">Verify credential</a></li>
+            </ul>
+          </details>
+          <details id="skills">
+            <summary>Technical projects &amp; skills</summary>
+            <p>I led a team of nine through pre-training for Mulhem, delivering the project 10% under budget. I built Python evaluations for Arabic models and helped launch the <a href="https://huggingface.co/blog/Navid-AI/arabic-rag-leaderboard">Arabic retrieval leaderboard</a>. Our Arabic text-to-speech arena collected over 2,000 human preference votes in under two weeks.</p>
+            <p>My engineering projects include forecasting power demand from 20 years of plant data and building an autonomous buggy with my Manchester teammates. Today I work with Python, FastAPI, React, AWS, computer vision and language models.</p>
+          </details>
         </div>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- BEYOND WORK -->
-<section id="life" style="padding: var(--section-pad) 0;">
-  <div class="container">
-    <div class="section-header reveal">
-      <div class="section-label">Beyond Work</div>
-      <h2 class="section-title">The rest of the<br>picture.</h2>
-      <p class="section-subtitle">I believe what you do outside of work builds who you are inside it. Here's what fills my time, fuels my thinking, and keeps me curious.</p>
-    </div>
-    <!-- CRICKET -->
-    <div class="life-block split reveal">
-      <div class="life-block-img-multi">
-        <div class="life-img-cell">
-          <img src="images/life/cricket-old-trafford.jpg" alt="At Old Trafford watching Pakistan vs England" loading="lazy" class="focus-right">
-          <div class="life-img-caption">Old Trafford — first test match</div>
-        </div>
-        <div class="life-img-cell">
-          <img src="images/life/cricket-world-cup-2019.jpg" alt="At the 2019 ICC Cricket World Cup" loading="lazy" class="focus-right">
-          <div class="life-img-caption">2019 World Cup — caught on live TV</div>
-        </div>
+    </section>
+    <section class="wrap block" id="about" aria-labelledby="personal">
+      <div class="eyebrow">About me</div>
+      <h2 id="personal">Beyond the <em>product.</em></h2>
+      <div class="stories">
+        <article id="life">
+          <img src="media/cricket-old-trafford.webp" alt="At my first live cricket match at Old Trafford" loading="lazy" width="900" height="507">
+          <h3>Incoming cricket captain</h3>
+          <p>I went from street cricket after school in Riyadh to playing at Whittington Cricket Club in Staffordshire. I’ll be captaining my side next season. That means choosing a balanced side, explaining selection decisions and helping teammates work on their game.</p>
+          <a class="underline" href="#motion-dynamics">How I built Motion Dynamics <svg aria-hidden="true"><use href="#out"/></svg></a>
+        </article>
+        <article id="speaking">
+          <img src="media/dga-summit-finetuning-hero.webp" alt="Presenting on fine-tuning at the Digital Government Authority Summit in Riyadh" loading="lazy" width="900" height="1200">
+          <h3>Explaining AI on stage</h3>
+          <p>At the Digital Government Authority Summit in Riyadh, I walked through how fine-tuning changes a model’s answers and what that means for organisations serving Arabic-speaking customers.</p>
+        </article>
+        <article>
+          <img src="media/running-autumn.webp" alt="On an autumn run in the UK" loading="lazy" width="900" height="1600">
+          <h3>My first 42.2 km</h3>
+          <p>I started logging runs when the gyms closed during my master’s at Warwick. Those solo runs turned into group training, and on 8 February 2025 I crossed the finish line of my first marathon in Riyadh.</p>
+          <a class="underline" href="images/life/marathon-run.mp4">Watch the run <svg aria-hidden="true"><use href="#play"/></svg></a>
+        </article>
       </div>
-      <div class="life-block-body">
-        <div class="life-block-label">Cricket</div>
-        <h3><span class="emoji">&#127951;</span>A lifelong passion</h3>
-        <p>From watching cricket on TV to playing street cricket every day after school, cricket has been the through-line of my life. I represented my school in the <strong>Under 15s Riyadh Cricket Association</strong>, then played <strong>6 years of indoor cricket</strong> — coming runners-up in two competitions back-to-back among 75 teams.</p>
-        <p>Then came hardball — and I debuted with <strong>the bowling performance of the match</strong>. Now in the UK, I'm already in nets and lining up a club to join before the season kicks off. The passion has a new outlet too: I'm prototyping a computer-vision batting-analytics platform — multi-camera net footage, bat-ball contact detection, and evidence-backed feedback for coaches.</p>
-        <p>I watched my first live match at <strong>Old Trafford</strong> — Pakistan vs England, a test match, and what an experience. In 2019 I made it to two ICC World Cup matches in the UK and watched my team win at <strong>Lord's</strong> and <strong>Edgbaston</strong> — and was caught on live TV in the process.</p>
-        <div class="life-highlights">
-          <span class="life-highlight-chip"><strong>U15</strong> Riyadh CA</span>
-          <span class="life-highlight-chip"><strong>2x</strong> Indoor Runners-up</span>
-          <span class="life-highlight-chip"><strong>75</strong> Team Competition</span>
-          <span class="life-highlight-chip"><strong>Hardball</strong> Player of the Match</span>
-        </div>
+    </section>
+  </main>
+  <footer id="contact">
+    <div class="wrap">
+      <div class="eyebrow">Contact</div>
+      <div class="contact-top">
+        <h2>Let’s <em>talk<span>.</span></em></h2>
+        <p>I’m based in the UK and open to AI product management roles where I can work directly with customers and build alongside engineers.</p>
+      </div>
+      <div class="reach">
+        <a href="mailto:hamzashahidm10@gmail.com">hamzashahidm10@gmail.com <svg aria-hidden="true"><use href="#out"/></svg></a>
+        <button type="button" class="copy-email" aria-live="polite">Copy email</button>
+      </div>
+      <div class="footer-nav">
+        <a href="https://www.linkedin.com/in/hamza-shahid-malik/">LinkedIn <svg aria-hidden="true"><use href="#out"/></svg></a>
+        <a href="https://github.com/hamzashahid4">GitHub <svg aria-hidden="true"><use href="#out"/></svg></a>
+        <a href="Hamza%20Malik%20CV%202026%20-%20AI%20Product%20Manager.pdf" download="Hamza-Malik-CV.pdf">CV <svg aria-hidden="true"><use href="#download"/></svg></a>
+        <a href="#hero">Back to top <svg class="up" aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
     </div>
-
-    <!-- RUNNING -->
-    <div class="life-block split reverse reveal">
-      <div class="life-block-body">
-        <div class="life-block-label">Running</div>
-        <h3><span class="emoji">&#127939;</span>From the Warwick lockdown to a marathon</h3>
-        <p>Running has become a huge part of my life. I started in 2018 between the gym and the outdoors, but it became serious during my <strong>MSc at Warwick during COVID</strong> — when the gyms shut, I laced up my shoes and started recording every run. Faster, longer, more often. Eventually 10K–12K runs were just a normal Tuesday.</p>
-        <p>On <strong>8 February 2025 I ran my first full marathon in Riyadh</strong>. Running with a group has a collective energy that's hard to describe — you feed off each other for the entire 42 km. Now in the UK, I'm training for the next one.</p>
-        <div class="life-highlights">
-          <span class="life-highlight-chip"><strong>1st</strong> Marathon · Riyadh 2025</span>
-          <span class="life-highlight-chip"><strong>10–12K</strong> Regular Run</span>
-          <span class="life-highlight-chip"><strong>Group</strong> Energy</span>
-        </div>
-      </div>
-      <div class="life-block-img-multi">
-        <div class="life-img-cell">
-          <video src="images/life/marathon-run.mp4" autoplay muted loop playsinline></video>
-          <div class="life-img-caption">Marathon morning · Riyadh, Feb 2025</div>
-        </div>
-        <div class="life-img-cell">
-          <img src="images/life/running-pit-stop.jpg" alt="Running pit stop with smartwatch" loading="lazy">
-          <div class="life-img-caption">Mid-run pit stop</div>
+  </footer>
+  <dialog aria-labelledby="viewer-title">
+    <div class="viewer-head">
+      <h2 id="viewer-title"></h2>
+      <button class="round close" aria-label="Close"><svg aria-hidden="true"><use href="#x"/></svg></button>
+    </div>
+    <div class="viewer-scroll">
+      <div class="viewer-body" aria-live="polite"></div>
+      <div class="viewer-footer">
+        <div class="steps" role="group" aria-label="Demo steps"></div>
+        <div class="paging">
+          <button class="round prev" aria-label="Previous step"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button class="round next" aria-label="Next step"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
         </div>
       </div>
     </div>
+  </dialog>
 
-    <!-- BOOKS — special card -->
-    <div class="books-block reveal">
-      <div class="life-block-label">Reading & Self-Development</div>
-      <h3>&#128218; The books that changed how I live</h3>
-      <p>There was a season of my life where self-development books reshaped how I live, how I process events, and how I plan for the future. Two stand out — and they keep showing up in my decisions to this day.</p>
-      <div class="books-grid">
-        <div class="book-card">
-          <div class="book-title">How Not to Die</div>
-          <div class="book-author">Dr. Michael Greger</div>
-          <div class="book-takeaway">Cleaned up my diet completely. The book broke down the science of nutrition and longevity, and the <strong>Daily Dozen</strong> framework became my non-negotiable — a checklist of foods I aim to eat every single day. It changed my relationship with food from "what do I crave" to "what does my body actually need".</div>
-        </div>
-        <div class="book-card">
-          <div class="book-title">Steve Jobs</div>
-          <div class="book-author">Walter Isaacson</div>
-          <div class="book-takeaway">As a long-time fan of Apple products, I wanted to understand the man behind them. The book was profound, inspiring, and at times refreshingly honest about the ugly side too — exactly what a real biography should be. It taught me that obsessive product taste, when paired with discipline, can move the world.</div>
-        </div>
-      </div>
-      <a href="https://www.goodreads.com/user/show/68236929-hamza-shahid" target="_blank" rel="noopener" class="books-cta">Track everything I read on Goodreads &rarr;</a>
-    </div>
-
-    <!-- PADEL & SQUASH -->
-    <div class="life-block reveal">
-      <div class="life-block-body" style="padding: 32px 40px;">
-        <div class="life-block-label">Racquet Sports</div>
-        <h3><span class="emoji">&#127955;</span>Padel & Squash</h3>
-        <p>I've played squash and padel in phases throughout my life. <strong>At Manchester I played squash regularly at Whitworth Hall from 2013-2015</strong> — the intensity is unmatched. The cardio was so brutal I dropped a noticeable amount of weight just from playing 2-3 times a week.</p>
-        <p>More recently, <strong>padel</strong> has exploded across the Middle East and I've been playing on the regular for the last 2-3 years. It's intense, social, easy to pick up, and an absolute laugh with a group of friends. Best of both worlds.</p>
-        <div class="life-highlights">
-          <span class="life-highlight-chip"><strong>Squash</strong> Manchester 2013-15</span>
-          <span class="life-highlight-chip"><strong>Padel</strong> Riyadh 2022-24</span>
-          <span class="life-highlight-chip"><strong>Whitworth Hall</strong> Courts</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- STRENGTH TRAINING + HIKING — paired -->
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px;" class="life-pair">
-      <div class="life-block reveal" style="margin-bottom: 0;">
-        <div class="life-block-body" style="padding: 32px 36px;">
-          <div class="life-block-label">Strength Training</div>
-          <h3 style="font-size: 24px;"><span class="emoji">&#128170;</span>6 days a week, every week</h3>
-          <p>Strength training is non-negotiable for me. <strong>I gym 6 days a week</strong>, rotating compound and isolation exercises so I cover every major muscle group through the week. The goal is a healthy muscle-to-fat ratio and long-term physical resilience — not aesthetics, but the kind of strength that holds up in your 40s, 50s, and beyond.</p>
-        </div>
-      </div>
-      <div class="life-block reveal reveal-delay-1" style="margin-bottom: 0;">
-        <div class="life-block-body" style="padding: 32px 36px;">
-          <div class="life-block-label">Hiking</div>
-          <h3 style="font-size: 24px;"><span class="emoji">&#128507;&#65039;</span>Deserts, Welsh hills, and a tent on the way</h3>
-          <p>My very first hike was <strong>at night in the Saudi desert</strong> — would not recommend, but unforgettable. Since moving to the UK I've been hiking every 2-3 months, mostly in <strong>Wales with friends</strong>. Up next: my first proper camping trip.</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- MEDIA — dark card -->
-    <div class="media-block reveal">
-      <div class="life-block-label">Media & Gaming</div>
-      <h3>&#127910; Stories worth your time</h3>
-      <p>I love a good film, a great show, and a deep video game. There's a huge amount of inspiration to be drawn from quality storytelling in any medium — but it's also worth being careful, because binge-watching and gaming can quietly steal weeks of your life. Curate, then commit.</p>
-      <div class="media-cats">
-        <div>
-          <div class="media-cat-title">&#127909; Films</div>
-          <ul class="media-cat-list">
-            <li>The Dark Knight</li>
-            <li>The Prestige</li>
-            <li>Tarzan</li>
-          </ul>
-        </div>
-        <div>
-          <div class="media-cat-title">&#128250; TV Shows</div>
-          <ul class="media-cat-list">
-            <li>Lost</li>
-            <li>Breaking Bad</li>
-            <li>Game of Thrones</li>
-            <li>The Office</li>
-            <li>The Studio</li>
-          </ul>
-        </div>
-        <div>
-          <div class="media-cat-title">&#127918; Games</div>
-          <ul class="media-cat-list">
-            <li>Red Dead Redemption</li>
-            <li>Uncharted Series</li>
-            <li>The Last of Us</li>
-            <li>Zelda: Breath of the Wild</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- AMBITIONS -->
-<section id="ambitions" class="dark-section" style="padding: var(--section-pad) 0;">
-  <div class="container">
-    <div class="ambitions-content">
-      <div class="reveal">
-        <div class="section-label">What's Next</div>
-        <h2 class="section-title" style="color: #F8FAFC;">Looking for my<br>next chapter.</h2>
-        <p class="section-subtitle">I'm actively seeking AI Product Management roles in the UK — where I can combine my engineering background, AI expertise, and product instincts to build things that matter.</p>
-        <div class="ambition-cta">
-          <a href="#contact" class="btn-primary" style="background: white; color: var(--dark);">Let's Talk <span>&#8594;</span></a>
-        </div>
-      </div>
-      <div class="ambitions-list reveal reveal-delay-2">
-        <div class="ambition-item">
-          <div class="ambition-icon">&#127919;</div>
-          <div>
-            <h4>AI Product Management</h4>
-            <p>Leading product strategy for AI/ML products — defining roadmaps, shipping features, and measuring impact. I've done this from 0-to-1 with Yehia and want to do it again at scale.</p>
-          </div>
-        </div>
-        <div class="ambition-item">
-          <div class="ambition-icon">&#127758;</div>
-          <div>
-            <h4>UK-Based Opportunities</h4>
-            <p>Now based in the UK with international experience across Saudi Arabia and the UK. Open to roles in London, Manchester, or remote-first companies.</p>
-          </div>
-        </div>
-        <div class="ambition-item">
-          <div class="ambition-icon">&#128640;</div>
-          <div>
-            <h4>Building at the Frontier</h4>
-            <p>I thrive where AI meets real-world impact — whether that's NLP, generative AI, MLOps, or enterprise AI. I want to be where the hard problems are.</p>
-          </div>
-        </div>
-        <div class="ambition-item">
-          <div class="ambition-icon">&#128170;</div>
-          <div>
-            <h4>Continuous Improvement</h4>
-            <p>The Kaizen mindset isn't just for factories. I bring a relentless focus on iteration, measurement, and getting better — every sprint, every quarter.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact" style="padding: var(--section-pad) 0;">
-  <div class="container">
-    <div class="section-header reveal">
-      <div class="section-label">Contact</div>
-      <h2 class="section-title">Let's connect.</h2>
-      <p class="section-subtitle">Whether it's a role, a collaboration, or just a conversation — I'd love to hear from you.</p>
-    </div>
-    <div class="contact-grid">
-      <div class="contact-info reveal">
-        <a href="mailto:hamzashahidm10@gmail.com" class="contact-method">
-          <div class="contact-icon">&#9993;</div>
-          <div class="contact-method-text">
-            <h4>Email</h4>
-            <p>hamzashahidm10@gmail.com</p>
-          </div>
-        </a>
-        <a href="https://www.linkedin.com/in/hamza-shahid-malik/" target="_blank" rel="noopener" class="contact-method">
-          <div class="contact-icon">in</div>
-          <div class="contact-method-text">
-            <h4>LinkedIn</h4>
-            <p>linkedin.com/in/hamza-shahid-malik</p>
-          </div>
-        </a>
-        <a href="tel:+447404211141" class="contact-method">
-          <div class="contact-icon">&#128222;</div>
-          <div class="contact-method-text">
-            <h4>Phone</h4>
-            <p>+44 7404 211141</p>
-          </div>
-        </a>
-        <a href="Hamza Malik CV 2026 - AI Product Manager.pdf" download="Hamza_Malik_CV_2026_AI_Product_Manager.pdf" class="contact-method">
-          <div class="contact-icon" style="background: var(--highlight-light); color: var(--highlight);">&#128196;</div>
-          <div class="contact-method-text">
-            <h4>Download CV</h4>
-            <p class="contact-meta">PDF — 2026 Edition · Updated August 2026</p>
-          </div>
-        </a>
-      </div>
-      <div class="contact-form reveal reveal-delay-2">
-        <h3 style="font-family: var(--font-display); font-size: 20px; font-weight: 700; margin-bottom: 20px;">Send a message</h3>
-        <div class="form-group">
-          <label for="contactName">Your name</label>
-          <input type="text" id="contactName" placeholder="John Smith">
-        </div>
-        <div class="form-group">
-          <label for="contactEmail">Email</label>
-          <input type="email" id="contactEmail" placeholder="john@example.com">
-        </div>
-        <div class="form-group">
-          <label for="contactMessage">Message</label>
-          <textarea id="contactMessage" placeholder="Tell me about the opportunity or just say hello..."></textarea>
-        </div>
-        <button class="btn-primary" id="contactSubmit" style="width: 100%; justify-content: center;">Send Message</button>
-        <p style="font-size: 12px; color: var(--text-tertiary); margin-top: 12px; text-align: center;">Or email me directly at hamzashahidm10@gmail.com</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer class="footer">
-  <div class="container">
-    <div class="footer-links">
-      <a href="https://www.linkedin.com/in/hamza-shahid-malik/" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://www.goodreads.com/user/show/68236929-hamza-shahid" target="_blank" rel="noopener">Goodreads</a>
-      <a href="mailto:hamzashahidm10@gmail.com">Email</a>
-    </div>
-    <p>Designed & built by Hamza Malik · 2026</p>
-  </div>
-</footer>
-
-<script>
-// Navbar scroll effect
-const navbar = document.getElementById('navbar');
-window.addEventListener('scroll', () => {
-  navbar.classList.toggle('scrolled', window.scrollY > 40);
-});
-
-// Mobile menu toggle
-const mobileToggle = document.getElementById('mobileToggle');
-const navLinks = document.getElementById('navLinks');
-mobileToggle.addEventListener('click', () => {
-  navLinks.classList.toggle('open');
-});
-
-// Close mobile menu on link click
-navLinks.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => navLinks.classList.remove('open'));
-});
-
-// Scroll reveal
-const revealElements = document.querySelectorAll('.reveal');
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-    }
-  });
-}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-
-revealElements.forEach(el => revealObserver.observe(el));
-
-// Active nav link on scroll
-const sections = document.querySelectorAll('section[id]');
-const navAnchors = document.querySelectorAll('.nav-links a:not(.nav-cta)');
-window.addEventListener('scroll', () => {
-  let current = '';
-  sections.forEach(section => {
-    const top = section.offsetTop - 120;
-    if (window.scrollY >= top) current = section.getAttribute('id');
-  });
-  navAnchors.forEach(a => {
-    a.classList.remove('active');
-    if (a.getAttribute('href') === '#' + current) a.classList.add('active');
-  });
-});
-
-// Animate stat numbers
-function animateCounters(scope) {
-  const els = scope
-    ? scope.querySelectorAll('.hero-stat-number, .metric-value')
-    : document.querySelectorAll('.hero-stat-number, .metric-value');
-  els.forEach(el => {
-    const text = el.textContent;
-    if (el.dataset.animated) return;
-    const match = text.match(/^([\d.]+)/);
-    if (!match) return;
-    el.dataset.animated = 'true';
-    const target = parseFloat(match[1]);
-    const suffix = text.replace(match[1], '');
-    const prefix = text.startsWith('#') ? '#' : '';
-    const numStr = match[1];
-    const isDecimal = numStr.includes('.');
-    let start = 0;
-    const duration = 1200;
-    const startTime = performance.now();
-    function update(now) {
-      const elapsed = now - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      const current = start + (target - start) * eased;
-      el.textContent = prefix + (isDecimal ? current.toFixed(1) : Math.round(current)) + suffix;
-      if (progress < 1) requestAnimationFrame(update);
-    }
-    requestAnimationFrame(update);
-  });
-}
-
-// Trigger hero stats immediately on load
-window.addEventListener('load', () => {
-  const heroStats = document.querySelector('.hero-stats');
-  if (heroStats) animateCounters(heroStats);
-});
-
-// Trigger timeline metrics on scroll
-const statsObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => { if (entry.isIntersecting) animateCounters(entry.target); });
-}, { threshold: 0.3 });
-document.querySelectorAll('.timeline-metrics').forEach(el => statsObserver.observe(el));
-
-// Contact form — mailto
-document.getElementById('contactSubmit').addEventListener('click', () => {
-  const name = document.getElementById('contactName').value.trim();
-  const email = document.getElementById('contactEmail').value.trim();
-  const message = document.getElementById('contactMessage').value.trim();
-  if (!name || !email || !message) {
-    alert('Please fill in all fields before sending.');
-    return;
-  }
-  const body = `From: ${name}\nEmail: ${email}\n\n${message}`;
-  window.location.href = `mailto:hamzashahidm10@gmail.com?subject=Portfolio enquiry from ${encodeURIComponent(name)}&body=${encodeURIComponent(body)}`;
-});
-</script>
-
+  <template id="motion-dynamics">
+    <figure>
+      <video src="media/film-room.mp4" poster="media/drive.webp" playsinline controls muted aria-label="Two strokes from Hamza’s net session with estimated contact and balance. Silent replay."></video>
+      <figcaption><h3>Two shots in six seconds</h3><p>Film Room flags a possible miss on the square drive and likely clean contact on the cover drive. Both are estimates. This guided replay uses my own footage.</p></figcaption>
+    </figure>
+    <figure>
+      <img src="media/platform.webp" alt="Whittington CC Film Room with three deliveries and the first replay selected">
+      <figcaption><h3>Find a delivery</h3><p>A coach can jump straight to a shot, compare sessions or filter for misses. The player can take a specific example back to the nets.</p></figcaption>
+    </figure>
+    <figure>
+      <img src="media/selection.webp" alt="Team selection preview with an unassigned list and two squads, using fictional players">
+      <figcaption><h3>Pick the sides</h3><p>Captains can check availability, review form and balance two teams before publishing. This selection preview uses fictional players.</p></figcaption>
+    </figure>
+    <article class="case">
+      <div class="eyebrow">Whittington Cricket Club · Working pilot</div>
+      <h3>Which balls should we look at again?</h3>
+      <p>I could record an entire session at the nets, but finding the ball I wanted to discuss with a coach meant searching through the whole recording. I built a shot list that takes us straight to the replay.</p>
+      <h4>What changed after testing</h4>
+      <p>I separated clean contact from control. You can hit the middle of the bat and still send the ball in the wrong direction. In a set of 132 deliveries, only 69 had enough evidence to judge control. I left the other 63 out of the percentage so they wouldn’t count against the batter.</p>
+      <h4>From the nets to match day</h4>
+      <p>The first version ran at Whittington nets. I’ve since added Film Room, player histories, match scoring and team selection. I’m testing whether a club can use the same records to plan practice and pick a side each week.</p>
+    </article>
+  </template>
+  <template id="bayan">
+    <figure>
+      <video src="media/bayan.mp4" poster="media/voice.webp" playsinline controls aria-label="Bayan voice mode moves the selected checklist to review after confirmation">
+        <track default kind="captions" srclang="en" label="English" src="media/bayan.vtt">
+      </video>
+      <figcaption><h3>“Move this to In review.”</h3><p>Bayan uses the selected task to understand “this”. You review the proposed change before the card moves. This voice preview uses a sample onboarding project.</p></figcaption>
+    </figure>
+    <figure>
+      <img src="media/review.webp" alt="Bayan shows the proposed move from In progress to In review, with Cancel and Confirm change">
+      <figcaption><h3>Check before committing</h3><p>The review panel names the task and shows exactly what will change. The same principle applies to document edits and approvals.</p></figcaption>
+    </figure>
+    <figure>
+      <img src="media/projects-ar.webp" alt="An Arabic project workload report showing task distribution for a sample team">
+      <figcaption><h3>Ask in Arabic</h3><p>In this test workspace, a spoken question about workload opens an Arabic report. A manager can see who owns each overdue task and open the project from there.</p></figcaption>
+    </figure>
+    <article class="case">
+      <div class="eyebrow">Navid AI · Product lead</div>
+      <h3>From finding an answer to acting on it</h3>
+      <p>I launched Bayan as an Arabic document search product in four months. For a manager handling leave, finding the policy only solves part of the problem. They still need to check the team calendar and decide on a request.</p>
+      <h4>One workspace, two languages</h4>
+      <p>We’re connecting documents, projects, HR and finance in a workspace that understands Arabic and English. In the advanced voice preview, people can ask about a project, update a selected task or edit a single passage without repeating its title.</p>
+      <h4>How I test it</h4>
+      <p>I check what happens when two tasks have similar names, the selection has changed or the speaker lacks access. For changes, Bayan shows what it understood and asks for confirmation. In our leave review tests, cancelling left all three requests pending.</p>
+      <a class="underline" href="https://navid.sa/bayan/">Bayan at Navid <svg aria-hidden="true"><use href="#out"/></svg></a>
+    </article>
+  </template>
+  <template id="catcam">
+    <figure>
+      <img src="media/activity.webp" alt="Activity chart with movement, camera coverage and quiet time for a sample day">
+      <figcaption><h3>Check in on the cats</h3><p>Instead of scrubbing through recordings, I can see when the room was active. CatCam shows how long the camera was actually running. All three screens use sample data.</p></figcaption>
+    </figure>
+    <figure>
+      <img src="media/growth.webp" alt="Marble and Zeus’s sample weight histories and weekly changes">
+      <figcaption><h3>Follow each cat’s growth</h3><p>CatCam groups PETKIT readings by cat and day so I can compare the last seven days with the previous week, even after old clips expire.</p></figcaption>
+    </figure>
+    <figure>
+      <img src="media/routine.webp" alt="Shared care calendar with grooming complete for Marble and still due for Zeus">
+      <figcaption><h3>Hand over care</h3><p>A reminder for “grooming” was too vague. Separate entries for Marble and Zeus let anyone at home see what’s left and log the next task.</p></figcaption>
+    </figure>
+    <article class="case">
+      <div class="eyebrow">Personal build · Running on Raspberry Pi</div>
+      <h3>Has someone already done that?</h3>
+      <p>I built a private camera app to check on my two cats while I was out. Once I could see them, I still had to ask who had groomed them and whether both were keeping up with their usual routines.</p>
+      <h4>From a feed to a shared record</h4>
+      <p>I connected a second camera, added a movement timeline and brought in weight history from PETKIT. The care calendar gives each cat a separate entry and records who still needs attention. I later added Home Assistant controls for the room.</p>
+      <h4>Designing for gaps</h4>
+      <p>Two cameras can capture the same movement, so I keep their timelines separate. CatCam distinguishes quiet time from gaps in coverage. The Pi keeps the live feeds private and can stop both cameras together.</p>
+    </article>
+  </template>
 </body>
 </html>
